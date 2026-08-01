@@ -422,7 +422,7 @@
       "href": "#experience"
     },
     {
-      "value": "5",
+      "value": "7",
       "label": {
         "en": "Projects shipped",
         "bn": "সম্পন্ন প্রজেক্ট"
@@ -593,8 +593,10 @@
           "ASP.NET Framework",
           "Web API",
           "Entity Framework",
+          "NHibernate",
           "Worker Service",
           "React",
+          "Redux",
           "jQuery",
           "Bootstrap"
         ]
@@ -607,10 +609,15 @@
         },
         "items": [
           "MS SQL Server",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "Redis",
           "SQLite",
           "SSMS",
           "Query optimisation",
-          "Schema design"
+          "Schema design",
+          "Data migration"
         ]
       },
       {
@@ -641,6 +648,11 @@
           "SOLID",
           "Design Patterns",
           "Onion Architecture",
+          "Microservices",
+          "RabbitMQ",
+          "Caching",
+          "Distributed locking",
+          "REST APIs",
           "Unit Testing",
           "Code Review"
         ]
@@ -686,6 +698,51 @@
     "jobs": [
       {
         "title": {
+          "en": "Software Engineer",
+          "bn": "সফটওয়্যার ইঞ্জিনিয়ার"
+        },
+        "org": {
+          "en": "OnnoRokom Projukti Ltd.",
+          "bn": "অন্যরকম প্রযুক্তি লিমিটেড"
+        },
+        "orgUrl": "https://onnorokomprojukti.com/",
+        "period": {
+          "en": "Jan 2026 — Present",
+          "bn": "জানুয়ারি ২০২৬ — বর্তমান"
+        },
+        "address": {
+          "en": "Tropical Noor Tower (Level 3), 40 Kazi Nazrul Islam Avenue, Kawran Bazar, Dhaka 1215",
+          "bn": "ট্রপিক্যাল নূর টাওয়ার (লেভেল ৩), ৪০ কাজী নজরুল ইসলাম এভিনিউ, কারওয়ান বাজার, ঢাকা ১২১৫"
+        },
+        "points": [
+          {
+            "en": "Promoted to Software Engineer and moved to OnnoRokom Projukti Ltd. when the group launched it as a new concern on 1 January 2026.",
+            "bn": "২০২৬ সালের ১ জানুয়ারি গ্রুপের নতুন কনসার্ন হিসেবে অন্যরকম প্রযুক্তি লিমিটেড চালু হলে সফটওয়্যার ইঞ্জিনিয়ার পদে পদোন্নতি পেয়ে সেখানে যোগ দিই।"
+          },
+          {
+            "en": "Part of the <strong>MVP team</strong> — where the group's experimental products get built. Greenfield work, unfamiliar stacks, and real room to try things.",
+            "bn": "<strong>MVP টিমে</strong> কাজ করি — গ্রুপের পরীক্ষামূলক পণ্যগুলো এখানেই তৈরি হয়। শূন্য থেকে শুরু করা প্রজেক্ট, অচেনা প্রযুক্তি, আর নতুন কিছু চেষ্টা করে দেখার প্রকৃত সুযোগ।"
+          },
+          {
+            "en": "Helped build and ship <strong>Smart Education Pro</strong>, which runs the operations of a moderate to large educational institute — first as a modular solution on .NET Core 6 and MySQL, covering admission, exam and fee-collection.",
+            "bn": "<strong>স্মার্ট এডুকেশন প্রো</strong> তৈরি ও বাজারে আনতে কাজ করেছি — মাঝারি থেকে বড় মাপের শিক্ষাপ্রতিষ্ঠানের কার্যক্রম পরিচালনা করে এই পণ্যটি। শুরুতে ছিল .NET Core 6 ও MySQL-এর উপর মডিউল-ভিত্তিক সমাধান, যাতে ছিল ভর্তি, পরীক্ষা ও ফি আদায়।"
+          },
+          {
+            "en": "When leadership moved the product to a service-based design, took part in breaking those modules apart into communicating microservices. I own the <strong>Student Management service</strong> — admissions flow into it, and every other service depends on it, because nothing functions without the student record.",
+            "bn": "কর্তৃপক্ষ যখন পণ্যটিকে সার্ভিস-ভিত্তিক কাঠামোয় নেওয়ার সিদ্ধান্ত নেয়, তখন ওই মডিউলগুলো ভেঙে পরস্পরের সঙ্গে যোগাযোগ করা মাইক্রোসার্ভিসে রূপ দেওয়ার কাজে অংশ নিই। <strong>স্টুডেন্ট ম্যানেজমেন্ট সার্ভিস</strong>টি আমার দায়িত্বে — ভর্তির তথ্য এখানে এসে জমা হয়, আর বাকি প্রতিটি সার্ভিস এর উপর নির্ভরশীল, কারণ শিক্ষার্থীর রেকর্ড ছাড়া কিছুই চলে না।"
+          },
+          {
+            "en": "Currently moving the HRM module of the legacy UMS ERP onto a modern architecture — including migrating a vast amount of existing employee data into the new system.",
+            "bn": "বর্তমানে লিগ্যাসি UMS ERP-এর এইচআরএম মডিউলটিকে আধুনিক আর্কিটেকচারে স্থানান্তরের কাজ করছি — সেই সঙ্গে বিপুল পরিমাণ পুরনো কর্মী-ডেটা নতুন সিস্টেমে সরিয়ে আনছি।"
+          },
+          {
+            "en": "Picked up MySQL, MongoDB and PostgreSQL along the way — these products mix relational and document stores, so I've worked both sides of that line.",
+            "bn": "পথ চলতে চলতে MySQL, MongoDB ও PostgreSQL-এ কাজ করার সুযোগ হয়েছে — এই পণ্যগুলোতে রিলেশনাল ও ডকুমেন্ট, দুই ধরনের ডেটাবেজই আছে, তাই দুই দিকেই কাজ করা হয়েছে।"
+          }
+        ]
+      },
+      {
+        "title": {
           "en": "Assistant Software Engineer",
           "bn": "অ্যাসিস্ট্যান্ট সফটওয়্যার ইঞ্জিনিয়ার"
         },
@@ -695,8 +752,8 @@
         },
         "orgUrl": "https://onnorokomsoftware.com/",
         "period": {
-          "en": "Nov 2022 — Present",
-          "bn": "নভেম্বর ২০২২ — বর্তমান"
+          "en": "Nov 2022 — Dec 2025",
+          "bn": "নভেম্বর ২০২২ — ডিসেম্বর ২০২৫"
         },
         "address": {
           "en": "ARA Bhaban 39, Kazi Nazrul Islam Avenue, Kawran Bazar, Dhaka 1215",
@@ -704,12 +761,20 @@
         },
         "points": [
           {
-            "en": "Working alongside senior professionals in a strong engineering culture.",
-            "bn": "অভিজ্ঞ সিনিয়র প্রকৌশলীদের সঙ্গে শক্তিশালী একটি ইঞ্জিনিয়ারিং সংস্কৃতিতে কাজ করছি।"
+            "en": "Part of the team behind <strong>UMS ERP</strong> — the system that runs day-to-day operations for every branch of the largest shadow-education network in Bangladesh.",
+            "bn": "<strong>UMS ERP</strong>-এর পেছনের দলের অংশ — বাংলাদেশের বৃহত্তম সহায়ক শিক্ষা প্রতিষ্ঠানের প্রতিটি শাখার দৈনন্দিন কার্যক্রম এই সিস্টেম দিয়েই পরিচালিত হয়।"
           },
           {
-            "en": "Designing and maintaining .NET backend services and database layers.",
-            "bn": ".NET ব্যাকএন্ড সার্ভিস ও ডেটাবেজ স্তর ডিজাইন ও রক্ষণাবেক্ষণ করছি।"
+            "en": "Implemented new features end to end across the platform — database design, backend logic, and the screens users work in.",
+            "bn": "প্ল্যাটফর্মজুড়ে নতুন ফিচার শুরু থেকে শেষ পর্যন্ত বাস্তবায়ন করেছি — ডেটাবেজ ডিজাইন, ব্যাকএন্ড লজিক, আর ব্যবহারকারীর কাজের পর্দা।"
+          },
+          {
+            "en": "Own much of the reporting layer over high-volume data in MS SQL Server — writing clean, carefully shaped raw SQL, and reading execution plans to track down and fix the bottlenecks behind slow reports.",
+            "bn": "MS SQL Server-এ বিপুল পরিমাণ ডেটার উপর রিপোর্টিং স্তরের বড় অংশ আমার দায়িত্বে — পরিচ্ছন্ন ও যত্নে সাজানো raw SQL লেখা, আর এক্সিকিউশন প্ল্যান বিশ্লেষণ করে ধীরগতির রিপোর্টের পেছনের বাধাগুলো খুঁজে বের করে সমাধান করা।"
+          },
+          {
+            "en": "Designing and maintaining .NET backend services and database layers alongside senior engineers, in a strong engineering culture.",
+            "bn": "শক্তিশালী একটি ইঞ্জিনিয়ারিং সংস্কৃতিতে সিনিয়র প্রকৌশলীদের সঙ্গে .NET ব্যাকএন্ড সার্ভিস ও ডেটাবেজ স্তর ডিজাইন ও রক্ষণাবেক্ষণ করছি।"
           }
         ]
       },
@@ -953,6 +1018,178 @@
       "bn": "নিয়োগকর্তা ও ক্লায়েন্টের জন্য যেসব সিস্টেম তৈরি বা রক্ষণাবেক্ষণ করেছি।"
     },
     "items": [
+      {
+        "title": {
+          "en": "Smart Education Pro",
+          "bn": "স্মার্ট এডুকেশন প্রো"
+        },
+        "description": {
+          "en": "Runs the day-to-day operations of a moderate to large educational institute — admission through to exams, fees, learning and HR. It began as a modular solution and was later rebuilt as a set of communicating services; I worked on it through both phases.",
+          "bn": "মাঝারি থেকে বড় মাপের একটি শিক্ষাপ্রতিষ্ঠানের দৈনন্দিন কার্যক্রম পরিচালনা করে — ভর্তি থেকে শুরু করে পরীক্ষা, ফি, শিক্ষা ও এইচআর পর্যন্ত। শুরু হয়েছিল মডিউল-ভিত্তিক সমাধান হিসেবে, পরে পরস্পর-সংযুক্ত একগুচ্ছ সার্ভিস আকারে নতুন করে গড়া হয়; দুই পর্বেই আমি এর সঙ্গে ছিলাম।"
+        },
+        "award": "",
+        "fields": [
+          {
+            "label": {
+              "en": "Stack",
+              "bn": "প্রযুক্তি"
+            },
+            "value": {
+              "en": ".NET Core 6 · microservices · React &amp; Redux · MySQL · MongoDB · PostgreSQL",
+              "bn": ".NET Core 6 · মাইক্রোসার্ভিস · React ও Redux · MySQL · MongoDB · PostgreSQL"
+            }
+          },
+          {
+            "label": {
+              "en": "Services",
+              "bn": "সার্ভিস"
+            },
+            "value": {
+              "en": "Admission · Student Management · Exam · Fee collection · Education (on MongoDB) · HRM",
+              "bn": "ভর্তি · স্টুডেন্ট ম্যানেজমেন্ট · পরীক্ষা · ফি আদায় · শিক্ষা (MongoDB-তে) · এইচআরএম"
+            }
+          },
+          {
+            "label": {
+              "en": "Service communication",
+              "bn": "সার্ভিসের যোগাযোগ"
+            },
+            "value": {
+              "en": "Requests between services travel over <strong>RabbitMQ</strong>, with <strong>Redis</strong> caching in front of the paths that get hit most, and <strong>RedLock</strong> holding distributed locks where two services must not act on the same record at once — all areas I've worked in as the platform grew.",
+              "bn": "সার্ভিসগুলোর মধ্যে অনুরোধ আদান-প্রদান হয় <strong>RabbitMQ</strong>-এর মাধ্যমে; সবচেয়ে ব্যস্ত পথগুলোর সামনে বসানো <strong>Redis</strong> ক্যাশ, আর যেখানে দুটি সার্ভিস একই রেকর্ডে একসঙ্গে হাত দিতে পারবে না সেখানে <strong>RedLock</strong> দিয়ে ডিস্ট্রিবিউটেড লক — প্ল্যাটফর্মটি বড় হওয়ার সঙ্গে সঙ্গে এই সবগুলো নিয়েই কাজ করেছি।"
+            }
+          },
+          {
+            "label": {
+              "en": "My role",
+              "bn": "আমার ভূমিকা"
+            },
+            "value": {
+              "en": "Own the <strong>Student Management service</strong> — the record every other service is built on. A colleague's Admission service hands each enrolled student over to mine, and exam, fees and learning all read from there, so its contracts and reliability matter to the whole platform. My work is mostly backend, though I'm comfortable enough in the React front end to follow it.",
+              "bn": "<strong>স্টুডেন্ট ম্যানেজমেন্ট সার্ভিস</strong>টি আমার দায়িত্বে — বাকি প্রতিটি সার্ভিস এই রেকর্ডের উপরেই দাঁড়ানো। সহকর্মীর তৈরি ভর্তি সার্ভিস প্রতিটি নথিভুক্ত শিক্ষার্থীকে আমার সার্ভিসে হস্তান্তর করে, আর পরীক্ষা, ফি ও শিক্ষা — সবই সেখান থেকে তথ্য নেয়; ফলে এর চুক্তি ও নির্ভরযোগ্যতা গোটা প্ল্যাটফর্মের জন্যই গুরুত্বপূর্ণ। আমার কাজ মূলত ব্যাকএন্ডে, তবে React ফ্রন্ট-এন্ড বুঝে চলার মতো ধারণা আছে।"
+            }
+          },
+          {
+            "label": {
+              "en": "In use at",
+              "bn": "যেখানে ব্যবহৃত হচ্ছে"
+            },
+            "value": {
+              "en": "Sold to well-known shadow-education institutes across the country, including English Therapy and Rahat English Care in Dhaka.",
+              "bn": "দেশের নানা প্রান্তের সুপরিচিত সহায়ক শিক্ষা প্রতিষ্ঠানে বিক্রি হয়েছে, যার মধ্যে ঢাকার ইংলিশ থেরাপি ও রাহাত ইংলিশ কেয়ার উল্লেখযোগ্য।"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "en": "Microservices",
+            "bn": "মাইক্রোসার্ভিস"
+          },
+          {
+            "en": "MVP team",
+            "bn": "এমভিপি টিম"
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": {
+          "en": "HRM Modernisation",
+          "bn": "এইচআরএম আধুনিকীকরণ"
+        },
+        "description": {
+          "en": "Lifting the HRM module out of the legacy UMS ERP and rebuilding it on a modern architecture — carrying years of accumulated employee data across without losing any of it.",
+          "bn": "লিগ্যাসি UMS ERP থেকে এইচআরএম মডিউলটি আলাদা করে আধুনিক আর্কিটেকচারে নতুন করে গড়ে তোলা — বছরের পর বছর জমা হওয়া কর্মী-ডেটা এক বিন্দুও না হারিয়ে নতুন সিস্টেমে নিয়ে আসা।"
+        },
+        "award": "",
+        "fields": [
+          {
+            "label": {
+              "en": "Stack",
+              "bn": "প্রযুক্তি"
+            },
+            "value": {
+              "en": "PostgreSQL · modern .NET service architecture",
+              "bn": "PostgreSQL · আধুনিক .NET সার্ভিস আর্কিটেকচার"
+            }
+          },
+          {
+            "label": {
+              "en": "The hard part",
+              "bn": "কঠিন দিকটি"
+            },
+            "value": {
+              "en": "The legacy system holds a vast amount of employee data. Getting it into the new solution intact — reconciled and verified against the old system — has been the most demanding part of the work, and easily the most instructive.",
+              "bn": "পুরনো সিস্টেমে বিপুল পরিমাণ কর্মী-ডেটা জমে আছে। সেটি অবিকৃতভাবে নতুন সমাধানে নিয়ে আসা — পুরনো সিস্টেমের সঙ্গে মিলিয়ে যাচাই করে — কাজটির সবচেয়ে কঠিন অংশ, আর নিঃসন্দেহে সবচেয়ে শিক্ষণীয়ও।"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "en": "In progress",
+            "bn": "চলমান"
+          },
+          {
+            "en": "Legacy migration",
+            "bn": "লিগ্যাসি মাইগ্রেশন"
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": {
+          "en": "UMS ERP",
+          "bn": "ইউএমএস ইআরপি"
+        },
+        "description": {
+          "en": "The ERP behind the largest shadow-education network in Bangladesh — every branch across the country runs its day-to-day operations on it. I work primarily on the reporting layer.",
+          "bn": "বাংলাদেশের বৃহত্তম সহায়ক শিক্ষা প্রতিষ্ঠানের ইআরপি — সারা দেশের প্রতিটি শাখার দৈনন্দিন কার্যক্রম এর উপরেই চলে। আমি মূলত রিপোর্টিং স্তর নিয়ে কাজ করি।"
+        },
+        "award": "",
+        "fields": [
+          {
+            "label": {
+              "en": "Stack",
+              "bn": "প্রযুক্তি"
+            },
+            "value": {
+              "en": "ASP.NET Framework · Web API · NHibernate for data access · MS SQL Server, with raw T-SQL for reporting",
+              "bn": "ASP.NET Framework · Web API · ডেটা অ্যাক্সেসে NHibernate · MS SQL Server, রিপোর্টিংয়ে raw T-SQL"
+            }
+          },
+          {
+            "label": {
+              "en": "Reports I built",
+              "bn": "যেসব রিপোর্ট তৈরি করেছি"
+            },
+            "value": {
+              "en": "Student billing and outstanding dues settlement · stock and distribution of educational instruments and materials · activity reporting for <strong>Q&amp;A</strong>, a feature launched while I was on the team — questions asked, answered, and left on hold.",
+              "bn": "শিক্ষার্থীদের বিল ও বকেয়া পরিশোধ · শিক্ষা উপকরণ ও সামগ্রীর স্টক ও বিতরণ · আমি দলে থাকাকালীন চালু হওয়া <strong>Q&amp;A</strong> ফিচারের কার্যক্রম রিপোর্ট — কতগুলো প্রশ্ন এসেছে, কতগুলোর উত্তর দেওয়া হয়েছে, আর কতগুলো হোল্ডে আছে।"
+            }
+          },
+          {
+            "label": {
+              "en": "My role",
+              "bn": "আমার ভূমিকা"
+            },
+            "value": {
+              "en": "Wrote the reporting queries in clean, carefully shaped raw SQL so they hold up against high-volume tables, and investigated execution plans to find and remove the bottlenecks that were making reports slow.",
+              "bn": "রিপোর্টের কুয়েরিগুলো পরিচ্ছন্ন ও যত্নে সাজানো raw SQL দিয়ে লিখেছি, যাতে বিপুল ডেটার টেবিলেও সেগুলো টিকে থাকে; আর এক্সিকিউশন প্ল্যান বিশ্লেষণ করে রিপোর্ট ধীর করে দেওয়া বাধাগুলো খুঁজে বের করে দূর করেছি।"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "en": "Nationwide operations",
+            "bn": "দেশজুড়ে পরিচালিত"
+          },
+          {
+            "en": "High-volume data",
+            "bn": "বিপুল পরিমাণ ডেটা"
+          }
+        ],
+        "links": []
+      },
       {
         "title": {
           "en": "MPSC Inventory Management System",
