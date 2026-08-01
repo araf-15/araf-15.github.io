@@ -1,0 +1,1298 @@
+{
+  "meta": {
+    "title": {
+      "en": "Md. Araf Hasan — Software Engineer",
+      "bn": "মোঃ আরাফ হাসান — সফটওয়্যার ইঞ্জিনিয়ার"
+    },
+    "description": {
+      "en": "Md. Araf Hasan — Software Engineer from Dhaka, Bangladesh. Building backend systems with C#, .NET Core, ASP.NET and MS SQL.",
+      "bn": "মোঃ আরাফ হাসান — ঢাকা, বাংলাদেশের একজন সফটওয়্যার ইঞ্জিনিয়ার। C#, .NET Core, ASP.NET ও MS SQL দিয়ে ব্যাকএন্ড সিস্টেম তৈরি করেন।"
+    },
+    "keywords": "Md. Araf Hasan, Software Engineer, .NET Core, C#, ASP.NET, Dhaka, Bangladesh, Portfolio"
+  },
+  "theme": {
+    "defaultMode": "dark",
+    "presets": [
+      {
+        "name": "Teal → Emerald",
+        "active": false,
+        "dark": {
+          "accent": "#2dd4bf",
+          "accent2": "#34d399",
+          "onAccent": "#05201c",
+          "bg": "#0a1216",
+          "bgSoft": "#101c22",
+          "text": "#e6f1ef",
+          "muted": "#93a8a6"
+        },
+        "light": {
+          "accent": "#0f766e",
+          "accent2": "#047857",
+          "onAccent": "#ffffff",
+          "bg": "#f6faf9",
+          "bgSoft": "#ffffff",
+          "text": "#0d1f1c",
+          "muted": "#55706c"
+        }
+      },
+      {
+        "name": "Amber → Rose",
+        "active": false,
+        "dark": {
+          "accent": "#f59e0b",
+          "accent2": "#fb7185",
+          "onAccent": "#2a1503",
+          "bg": "#16110d",
+          "bgSoft": "#211a14",
+          "text": "#f3ece5",
+          "muted": "#a89a8c"
+        },
+        "light": {
+          "accent": "#b45309",
+          "accent2": "#e11d48",
+          "onAccent": "#ffffff",
+          "bg": "#fdf9f4",
+          "bgSoft": "#ffffff",
+          "text": "#241a10",
+          "muted": "#6f6154"
+        }
+      },
+      {
+        "name": "Lime → Cyan",
+        "active": false,
+        "dark": {
+          "accent": "#a3e635",
+          "accent2": "#22d3ee",
+          "onAccent": "#14210a",
+          "bg": "#0d1210",
+          "bgSoft": "#151d19",
+          "text": "#e8f0e6",
+          "muted": "#96a695"
+        },
+        "light": {
+          "accent": "#4d7c0f",
+          "accent2": "#0e7490",
+          "onAccent": "#ffffff",
+          "bg": "#f8faf5",
+          "bgSoft": "#ffffff",
+          "text": "#16200f",
+          "muted": "#5c6b55"
+        }
+      },
+      {
+        "name": "Orange → Red",
+        "active": false,
+        "dark": {
+          "accent": "#fb923c",
+          "accent2": "#ef4444",
+          "onAccent": "#2a1105",
+          "bg": "#15100e",
+          "bgSoft": "#201815",
+          "text": "#f2eae6",
+          "muted": "#a6968f"
+        },
+        "light": {
+          "accent": "#c2410c",
+          "accent2": "#dc2626",
+          "onAccent": "#ffffff",
+          "bg": "#fdf8f6",
+          "bgSoft": "#ffffff",
+          "text": "#221410",
+          "muted": "#705d56"
+        }
+      },
+      {
+        "name": "Blue → Violet",
+        "active": false,
+        "dark": {
+          "accent": "#58a6ff",
+          "accent2": "#7c5cff",
+          "onAccent": "#04142e",
+          "bg": "#0b1020",
+          "bgSoft": "#111834",
+          "text": "#e8ecf8",
+          "muted": "#9aa6c4"
+        },
+        "light": {
+          "accent": "#1f6feb",
+          "accent2": "#6d4aff",
+          "onAccent": "#ffffff",
+          "bg": "#f7f9fc",
+          "bgSoft": "#ffffff",
+          "text": "#101a33",
+          "muted": "#5b6784"
+        }
+      },
+      {
+        "name": "Sunset — Rose → Gold",
+        "active": false,
+        "dark": {
+          "accent": "#fb7185",
+          "accent2": "#fbbf24",
+          "onAccent": "#2b0d13",
+          "bg": "#150f11",
+          "bgSoft": "#201719",
+          "text": "#f4e9ea",
+          "muted": "#a89298"
+        },
+        "light": {
+          "accent": "#be123c",
+          "accent2": "#b45309",
+          "onAccent": "#ffffff",
+          "bg": "#fdf7f7",
+          "bgSoft": "#ffffff",
+          "text": "#24131a",
+          "muted": "#6f5a5f"
+        }
+      },
+      {
+        "name": "Ice — Cyan → Blue",
+        "active": false,
+        "dark": {
+          "accent": "#22d3ee",
+          "accent2": "#60a5fa",
+          "onAccent": "#041c22",
+          "bg": "#0a1418",
+          "bgSoft": "#101d24",
+          "text": "#e4f1f6",
+          "muted": "#8ea6b0"
+        },
+        "light": {
+          "accent": "#0e7490",
+          "accent2": "#2563eb",
+          "onAccent": "#ffffff",
+          "bg": "#f5fafc",
+          "bgSoft": "#ffffff",
+          "text": "#0c1c22",
+          "muted": "#4f6874"
+        }
+      },
+      {
+        "name": "Magenta — Fuchsia → Violet",
+        "active": false,
+        "dark": {
+          "accent": "#e879f9",
+          "accent2": "#a78bfa",
+          "onAccent": "#260a2b",
+          "bg": "#130f17",
+          "bgSoft": "#1d1723",
+          "text": "#f0e8f3",
+          "muted": "#a294ab"
+        },
+        "light": {
+          "accent": "#a21caf",
+          "accent2": "#6d28d9",
+          "onAccent": "#ffffff",
+          "bg": "#fbf7fd",
+          "bgSoft": "#ffffff",
+          "text": "#1e1023",
+          "muted": "#665a70"
+        }
+      },
+      {
+        "name": "Indigo — Indigo → Sky",
+        "active": false,
+        "dark": {
+          "accent": "#818cf8",
+          "accent2": "#38bdf8",
+          "onAccent": "#0c1033",
+          "bg": "#0c0f1a",
+          "bgSoft": "#141828",
+          "text": "#e8eaf6",
+          "muted": "#98a0bd"
+        },
+        "light": {
+          "accent": "#4338ca",
+          "accent2": "#0284c7",
+          "onAccent": "#ffffff",
+          "bg": "#f7f8fd",
+          "bgSoft": "#ffffff",
+          "text": "#121631",
+          "muted": "#5a6182"
+        }
+      },
+      {
+        "name": "Crimson — Red → Purple",
+        "active": false,
+        "dark": {
+          "accent": "#fb7a90",
+          "accent2": "#d946ef",
+          "onAccent": "#2b0410",
+          "bg": "#140f12",
+          "bgSoft": "#1f1720",
+          "text": "#f3e9ee",
+          "muted": "#a8919c"
+        },
+        "light": {
+          "accent": "#be123c",
+          "accent2": "#a21caf",
+          "onAccent": "#ffffff",
+          "bg": "#fdf7f9",
+          "bgSoft": "#ffffff",
+          "text": "#21121a",
+          "muted": "#6b5760"
+        }
+      },
+      {
+        "name": "Gold — Gold → Bronze",
+        "active": false,
+        "dark": {
+          "accent": "#fbbf24",
+          "accent2": "#d97706",
+          "onAccent": "#2a1c02",
+          "bg": "#14110a",
+          "bgSoft": "#1f1a11",
+          "text": "#f4eede",
+          "muted": "#a89b80"
+        },
+        "light": {
+          "accent": "#a16207",
+          "accent2": "#92400e",
+          "onAccent": "#ffffff",
+          "bg": "#fdfaf3",
+          "bgSoft": "#ffffff",
+          "text": "#221b0c",
+          "muted": "#6b6047"
+        }
+      },
+      {
+        "name": "Sand — Warm neutral",
+        "active": true,
+        "dark": {
+          "accent": "#e5c07b",
+          "accent2": "#c08552",
+          "onAccent": "#251a0b",
+          "bg": "#14120e",
+          "bgSoft": "#1e1b15",
+          "text": "#f0ebe1",
+          "muted": "#a89c88"
+        },
+        "light": {
+          "accent": "#92400e",
+          "accent2": "#78350f",
+          "onAccent": "#ffffff",
+          "bg": "#fbf8f3",
+          "bgSoft": "#ffffff",
+          "text": "#201a10",
+          "muted": "#6b6152"
+        }
+      },
+      {
+        "name": "Graphite — No accent hue",
+        "active": false,
+        "dark": {
+          "accent": "#cbd5e1",
+          "accent2": "#94a3b8",
+          "onAccent": "#0f172a",
+          "bg": "#0d1117",
+          "bgSoft": "#161b22",
+          "text": "#e6edf3",
+          "muted": "#8b949e"
+        },
+        "light": {
+          "accent": "#334155",
+          "accent2": "#64748b",
+          "onAccent": "#ffffff",
+          "bg": "#f8fafc",
+          "bgSoft": "#ffffff",
+          "text": "#0f172a",
+          "muted": "#64748b"
+        }
+      }
+    ]
+  },
+  "fonts": {
+    "latin": {
+      "family": "Inter",
+      "google": "Inter:wght@300;400;500;600;700;800",
+      "files": []
+    },
+    "bangla": {
+      "family": "Noto Sans Bengali",
+      "google": "Noto+Sans+Bengali:wght@300;400;500;600;700;800",
+      "files": [
+        {
+          "url": "assets/fonts/SolaimanLipi.ttf",
+          "weight": "400",
+          "style": "normal"
+        }
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "google": "JetBrains+Mono:wght@400;500",
+      "files": []
+    }
+  },
+  "profile": {
+    "name": {
+      "en": "Md. Araf Hasan",
+      "bn": "মোঃ আরাফ হাসান"
+    },
+    "greeting": {
+      "en": "Hi, I'm",
+      "bn": "হ্যালো, আমি"
+    },
+    "brandName": {
+      "en": "Araf Hasan",
+      "bn": "আরাফ হাসান"
+    },
+    "initials": "AH",
+    "image": "assets/img/ProfileImage.jpeg",
+    "showAvailability": true,
+    "availabilityText": {
+      "en": "Available for interesting work",
+      "bn": "আকর্ষণীয় কাজের জন্য উন্মুক্ত"
+    },
+    "roles": [
+      {
+        "en": "Software Engineer",
+        "bn": "সফটওয়্যার ইঞ্জিনিয়ার"
+      },
+      {
+        "en": "Backend Developer",
+        "bn": "ব্যাকএন্ড ডেভেলপার"
+      },
+      {
+        "en": ".NET / C# Engineer",
+        "bn": ".NET / C# ইঞ্জিনিয়ার"
+      }
+    ],
+    "lede": {
+      "en": "I build and maintain backend systems with C#, .NET Core and MS SQL — clean architecture, maintainable code, and interfaces people actually enjoy using. Based in Dhaka, Bangladesh.",
+      "bn": "C#, .NET Core আর MS SQL দিয়ে ব্যাকএন্ড সিস্টেম তৈরি ও রক্ষণাবেক্ষণ করি — পরিচ্ছন্ন আর্কিটেকচার, রক্ষণাবেক্ষণযোগ্য কোড, আর এমন ইন্টারফেস যা ব্যবহার করতে সত্যিই ভালো লাগে। ঢাকা, বাংলাদেশে থাকি।"
+    },
+    "primaryCta": {
+      "label": {
+        "en": "View my work",
+        "bn": "আমার কাজ দেখুন"
+      },
+      "href": "#projects"
+    },
+    "secondaryCta": {
+      "label": {
+        "en": "Get in touch",
+        "bn": "যোগাযোগ করুন"
+      },
+      "href": "#contact"
+    }
+  },
+  "social": [
+    {
+      "icon": "github",
+      "label": {
+        "en": "GitHub",
+        "bn": "গিটহাব"
+      },
+      "url": "https://github.com/araf-15"
+    },
+    {
+      "icon": "linkedin",
+      "label": {
+        "en": "LinkedIn",
+        "bn": "লিংকডইন"
+      },
+      "url": "#"
+    },
+    {
+      "icon": "mail",
+      "label": {
+        "en": "Email",
+        "bn": "ইমেইল"
+      },
+      "url": "mailto:araf.hasan15@gmail.com"
+    },
+    {
+      "icon": "phone",
+      "label": {
+        "en": "Phone",
+        "bn": "ফোন"
+      },
+      "url": "tel:+8801863666925"
+    }
+  ],
+  "stats": [
+    {
+      "value": "",
+      "label": {
+        "en": "Years experience",
+        "bn": "বছরের অভিজ্ঞতা"
+      },
+      "auto": "yearsExperience",
+      "href": "#experience"
+    },
+    {
+      "value": "5",
+      "label": {
+        "en": "Projects shipped",
+        "bn": "সম্পন্ন প্রজেক্ট"
+      },
+      "auto": "",
+      "href": "#projects"
+    },
+    {
+      "value": "1",
+      "label": {
+        "en": "IEEE publication",
+        "bn": "IEEE প্রকাশনা"
+      },
+      "auto": "",
+      "href": "#research"
+    },
+    {
+      "value": "3",
+      "label": {
+        "en": "Companies",
+        "bn": "প্রতিষ্ঠান"
+      },
+      "auto": "",
+      "href": "#experience"
+    }
+  ],
+  "careerStart": "2021-07-01",
+  "about": {
+    "enabled": true,
+    "kicker": {
+      "en": "About",
+      "bn": "পরিচিতি"
+    },
+    "heading": {
+      "en": "A bit about me",
+      "bn": "আমার সম্পর্কে কিছু কথা"
+    },
+    "tagline": {
+      "en": "Software is a great combination of artistry and engineering — that's what pulled me into this field and keeps me here.",
+      "bn": "সফটওয়্যার হলো শিল্প আর প্রকৌশলের দারুণ এক মিশ্রণ — এটাই আমাকে এই জগতে টেনে এনেছে, আর ধরেও রেখেছে।"
+    },
+    "paragraphs": [
+      {
+        "en": "I graduated from <strong>United International University</strong> with a BSc in Computer Science &amp; Engineering in 2020, and I've been building software professionally ever since — mostly in the .NET ecosystem, writing backend logic, designing databases, and shaping the front-end that sits on top of it.",
+        "bn": "২০২০ সালে <strong>ইউনাইটেড ইন্টারন্যাশনাল ইউনিভার্সিটি</strong> থেকে কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং-এ বিএসসি সম্পন্ন করি, এবং তখন থেকেই পেশাগতভাবে সফটওয়্যার তৈরি করে আসছি — মূলত .NET ইকোসিস্টেমে, ব্যাকএন্ড লজিক লেখা, ডেটাবেজ ডিজাইন করা, আর তার উপরের ফ্রন্ট-এন্ডটা গড়ে তোলা।"
+      },
+      {
+        "en": "My work sits close to building new things, so I stay curious by default. I'm comfortable owning a feature end to end on my own, and equally comfortable inside a team — which has made it easy to adapt across pretty different companies and cultures.",
+        "bn": "আমার কাজটা নতুন কিছু গড়ার খুব কাছাকাছি, তাই কৌতূহলটা স্বভাবতই টিকে থাকে। একটা ফিচার শুরু থেকে শেষ পর্যন্ত একা সামলাতে যেমন স্বচ্ছন্দ, দলের ভেতরে কাজ করতেও তেমনই — এ কারণেই বেশ ভিন্ন ধরনের প্রতিষ্ঠান ও সংস্কৃতিতে মানিয়ে নিতে সহজ হয়েছে।"
+      }
+    ],
+    "birthday": "1996-01-15",
+    "facts": [
+      {
+        "label": {
+          "en": "Name",
+          "bn": "নাম"
+        },
+        "value": {
+          "en": "Md. Araf Hasan",
+          "bn": "মোঃ আরাফ হাসান"
+        }
+      },
+      {
+        "label": {
+          "en": "Age",
+          "bn": "বয়স"
+        },
+        "value": "",
+        "auto": "age"
+      },
+      {
+        "label": {
+          "en": "Birthday",
+          "bn": "জন্মতারিখ"
+        },
+        "value": {
+          "en": "15 January 1996",
+          "bn": "১৫ জানুয়ারি ১৯৯৬"
+        }
+      },
+      {
+        "label": {
+          "en": "City",
+          "bn": "শহর"
+        },
+        "value": {
+          "en": "Dhaka, Bangladesh",
+          "bn": "ঢাকা, বাংলাদেশ"
+        }
+      },
+      {
+        "label": {
+          "en": "Degree",
+          "bn": "ডিগ্রি"
+        },
+        "value": {
+          "en": "BSc in CSE",
+          "bn": "বিএসসি ইন সিএসই"
+        }
+      },
+      {
+        "label": {
+          "en": "Phone",
+          "bn": "ফোন"
+        },
+        "value": "+880 1863 666925"
+      },
+      {
+        "label": {
+          "en": "Email",
+          "bn": "ইমেইল"
+        },
+        "value": "araf.hasan15@gmail.com"
+      },
+      {
+        "label": {
+          "en": "Freelance",
+          "bn": "ফ্রিল্যান্স"
+        },
+        "value": {
+          "en": "Not available",
+          "bn": "উপলব্ধ নয়"
+        }
+      }
+    ]
+  },
+  "skills": {
+    "enabled": true,
+    "kicker": {
+      "en": "Skills",
+      "bn": "দক্ষতা"
+    },
+    "heading": {
+      "en": "What I work with",
+      "bn": "যা নিয়ে কাজ করি"
+    },
+    "tagline": {
+      "en": "Languages, frameworks and tools I reach for day to day.",
+      "bn": "প্রতিদিনের কাজে যেসব ভাষা, ফ্রেমওয়ার্ক আর টুল ব্যবহার করি।"
+    },
+    "groups": [
+      {
+        "icon": "code",
+        "title": {
+          "en": "Languages",
+          "bn": "প্রোগ্রামিং ভাষা"
+        },
+        "items": [
+          "C#",
+          "JavaScript",
+          "SQL",
+          "C / C++",
+          "Java",
+          "PHP",
+          "HTML",
+          "CSS"
+        ]
+      },
+      {
+        "icon": "layers",
+        "title": {
+          "en": "Frameworks",
+          "bn": "ফ্রেমওয়ার্ক"
+        },
+        "items": [
+          "ASP.NET Core MVC",
+          "ASP.NET Framework",
+          "Web API",
+          "Entity Framework",
+          "Worker Service",
+          "React",
+          "jQuery",
+          "Bootstrap"
+        ]
+      },
+      {
+        "icon": "database",
+        "title": {
+          "en": "Data",
+          "bn": "ডেটাবেজ"
+        },
+        "items": [
+          "MS SQL Server",
+          "SQLite",
+          "SSMS",
+          "Query optimisation",
+          "Schema design"
+        ]
+      },
+      {
+        "icon": "cloud",
+        "title": {
+          "en": "Cloud & DevOps",
+          "bn": "ক্লাউড ও ডেভঅপস"
+        },
+        "items": [
+          "AWS EC2 / AMI",
+          "S3",
+          "Load Balancing",
+          "Auto Scaling",
+          "Docker",
+          "Git Flow",
+          "GitHub",
+          "GitLab"
+        ]
+      },
+      {
+        "icon": "pen",
+        "title": {
+          "en": "Practices",
+          "bn": "কর্মপদ্ধতি"
+        },
+        "items": [
+          "OOP",
+          "SOLID",
+          "Design Patterns",
+          "Onion Architecture",
+          "Unit Testing",
+          "Code Review"
+        ]
+      },
+      {
+        "icon": "monitor",
+        "title": {
+          "en": "Tools",
+          "bn": "টুল"
+        },
+        "items": [
+          "Visual Studio",
+          "VS Code",
+          "IntelliJ IDEA",
+          "Eclipse",
+          "Postman"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "enabled": true,
+    "kicker": {
+      "en": "Résumé",
+      "bn": "জীবনবৃত্তান্ত"
+    },
+    "heading": {
+      "en": "Experience & education",
+      "bn": "অভিজ্ঞতা ও শিক্ষা"
+    },
+    "tagline": {
+      "en": "Where I've worked, and where I learned the fundamentals.",
+      "bn": "কোথায় কাজ করেছি, আর কোথায় ভিত্তিটা তৈরি হয়েছে।"
+    },
+    "jobsTitle": {
+      "en": "Professional experience",
+      "bn": "পেশাগত অভিজ্ঞতা"
+    },
+    "educationTitle": {
+      "en": "Education",
+      "bn": "শিক্ষাগত যোগ্যতা"
+    },
+    "jobs": [
+      {
+        "title": {
+          "en": "Assistant Software Engineer",
+          "bn": "অ্যাসিস্ট্যান্ট সফটওয়্যার ইঞ্জিনিয়ার"
+        },
+        "org": {
+          "en": "OnnoRokom Software Ltd.",
+          "bn": "অন্যরকম সফটওয়্যার লিমিটেড"
+        },
+        "orgUrl": "https://onnorokomsoftware.com/",
+        "period": {
+          "en": "Nov 2022 — Present",
+          "bn": "নভেম্বর ২০২২ — বর্তমান"
+        },
+        "address": {
+          "en": "ARA Bhaban 39, Kazi Nazrul Islam Avenue, Kawran Bazar, Dhaka 1215",
+          "bn": "এআরএ ভবন ৩৯, কাজী নজরুল ইসলাম এভিনিউ, কারওয়ান বাজার, ঢাকা ১২১৫"
+        },
+        "points": [
+          {
+            "en": "Working alongside senior professionals in a strong engineering culture.",
+            "bn": "অভিজ্ঞ সিনিয়র প্রকৌশলীদের সঙ্গে শক্তিশালী একটি ইঞ্জিনিয়ারিং সংস্কৃতিতে কাজ করছি।"
+          },
+          {
+            "en": "Designing and maintaining .NET backend services and database layers.",
+            "bn": ".NET ব্যাকএন্ড সার্ভিস ও ডেটাবেজ স্তর ডিজাইন ও রক্ষণাবেক্ষণ করছি।"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Junior Executive, Business Automation",
+          "bn": "জুনিয়র এক্সিকিউটিভ, বিজনেস অটোমেশন"
+        },
+        "org": {
+          "en": "Pakiza Technovation Limited",
+          "bn": "পাকিজা টেকনোভেশন লিমিটেড"
+        },
+        "orgUrl": "https://pakizatvl.com/",
+        "period": {
+          "en": "Jun 2022 — Oct 2022",
+          "bn": "জুন ২০২২ — অক্টোবর ২০২২"
+        },
+        "address": {
+          "en": "House 97, Road 11/A, Dhanmondi, Dhaka 1209",
+          "bn": "বাড়ি ৯৭, রোড ১১/এ, ধানমন্ডি, ঢাকা ১২০৯"
+        },
+        "points": [
+          {
+            "en": "Contributed to a Garments ERP solution as part of a delivery team.",
+            "bn": "একটি ডেলিভারি টিমের অংশ হয়ে গার্মেন্টস ইআরপি সমাধানে কাজ করেছি।"
+          },
+          {
+            "en": "Traced defects in the running system and shipped fixes.",
+            "bn": "চালু সিস্টেমের ত্রুটি খুঁজে বের করে সমাধান দিয়েছি।"
+          },
+          {
+            "en": "Designed and reworked front-end pages against changing requirements.",
+            "bn": "পরিবর্তনশীল চাহিদা অনুযায়ী ফ্রন্ট-এন্ড পেজ ডিজাইন ও পুনর্গঠন করেছি।"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Junior Software Engineer",
+          "bn": "জুনিয়র সফটওয়্যার ইঞ্জিনিয়ার"
+        },
+        "org": {
+          "en": "Emerald Techno Ltd.",
+          "bn": "এমারেল্ড টেকনো লিমিটেড"
+        },
+        "orgUrl": "http://emeraldtechnoltd.com/",
+        "period": {
+          "en": "Jul 2021 — May 2022",
+          "bn": "জুলাই ২০২১ — মে ২০২২"
+        },
+        "address": {
+          "en": "12/9 Iqbal Road, Mohammadpur, Dhaka",
+          "bn": "১২/৯ ইকবাল রোড, মোহাম্মদপুর, ঢাকা"
+        },
+        "points": [
+          {
+            "en": "Analysed database designs and implemented the backend logic on top.",
+            "bn": "ডেটাবেজ ডিজাইন বিশ্লেষণ করে তার উপর ব্যাকএন্ড লজিক বাস্তবায়ন করেছি।"
+          },
+          {
+            "en": "Identified system flaws and resolved production issues.",
+            "bn": "সিস্টেমের দুর্বলতা চিহ্নিত করে প্রোডাকশনের সমস্যা সমাধান করেছি।"
+          },
+          {
+            "en": "Supported senior engineers on live application incidents.",
+            "bn": "চালু অ্যাপ্লিকেশনের সমস্যায় সিনিয়রদের সহায়তা দিয়েছি।"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Full Stack ASP.NET Core MVC — Professional Course",
+          "bn": "ফুল স্ট্যাক ASP.NET Core MVC — পেশাগত কোর্স"
+        },
+        "org": {
+          "en": "Dev Skill",
+          "bn": "ডেভ স্কিল"
+        },
+        "orgUrl": "https://devskill.com/",
+        "period": {
+          "en": "Sep 2020 — Mar 2021 · 6 months",
+          "bn": "সেপ্টেম্বর ২০২০ — মার্চ ২০২১ · ৬ মাস"
+        },
+        "address": "",
+        "points": [
+          {
+            "en": "ASP.NET Core, Web API, Entity Framework, unit testing, OOP, Worker Service, Docker, AWS.",
+            "bn": "ASP.NET Core, Web API, Entity Framework, ইউনিট টেস্টিং, OOP, Worker Service, Docker, AWS।"
+          },
+          {
+            "en": "Capstone project: <strong>DevTrack</strong>.",
+            "bn": "ক্যাপস্টোন প্রজেক্ট: <strong>DevTrack</strong>।"
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "title": {
+          "en": "BSc in Computer Science & Engineering",
+          "bn": "কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং-এ বিএসসি"
+        },
+        "org": {
+          "en": "United International University, Dhaka",
+          "bn": "ইউনাইটেড ইন্টারন্যাশনাল ইউনিভার্সিটি, ঢাকা"
+        },
+        "orgUrl": "",
+        "period": {
+          "en": "Jun 2015 — Aug 2020",
+          "bn": "জুন ২০১৫ — আগস্ট ২০২০"
+        },
+        "address": "",
+        "points": [
+          {
+            "en": "Built individual and team projects across coursework; took part in every departmental project showcase.",
+            "bn": "কোর্সওয়ার্ক জুড়ে একক ও দলগত প্রজেক্ট করেছি; প্রতিটি বিভাগীয় প্রজেক্ট প্রদর্শনীতে অংশ নিয়েছি।"
+          },
+          {
+            "en": "Won 1st place at a departmental project show day.",
+            "bn": "একটি বিভাগীয় প্রজেক্ট প্রদর্শনীতে প্রথম স্থান অর্জন করেছি।"
+          },
+          {
+            "en": "Final-year thesis findings were accepted and published on IEEE Xplore.",
+            "bn": "চূড়ান্ত বর্ষের থিসিসের ফলাফল IEEE Xplore-এ গৃহীত ও প্রকাশিত হয়েছে।"
+          },
+          {
+            "en": "Attended workshops organised by the Computer Club.",
+            "bn": "কম্পিউটার ক্লাব আয়োজিত কর্মশালায় অংশগ্রহণ করেছি।"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Higher Secondary Certificate (HSC)",
+          "bn": "উচ্চ মাধ্যমিক সার্টিফিকেট (এইচএসসি)"
+        },
+        "org": {
+          "en": "Bogura Cantonment Public School & College",
+          "bn": "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল অ্যান্ড কলেজ"
+        },
+        "orgUrl": "",
+        "period": {
+          "en": "Jun 2012 — Jul 2014",
+          "bn": "জুন ২০১২ — জুলাই ২০১৪"
+        },
+        "address": "",
+        "points": [
+          {
+            "en": "GPA 4.30 / 5.00 — Science",
+            "bn": "জিপিএ ৪.৩০ / ৫.০০ — বিজ্ঞান বিভাগ"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Secondary School Certificate (SSC)",
+          "bn": "মাধ্যমিক সার্টিফিকেট (এসএসসি)"
+        },
+        "org": {
+          "en": "Palashbari S.M. Pilot Govt. High School, Gaibandha",
+          "bn": "পলাশবাড়ী এস.এম. পাইলট সরকারি উচ্চ বিদ্যালয়, গাইবান্ধা"
+        },
+        "orgUrl": "",
+        "period": {
+          "en": "Jan 2007 — Feb 2012",
+          "bn": "জানুয়ারি ২০০৭ — ফেব্রুয়ারি ২০১২"
+        },
+        "address": "",
+        "points": [
+          {
+            "en": "GPA 5.00 / 5.00 — Science",
+            "bn": "জিপিএ ৫.০০ / ৫.০০ — বিজ্ঞান বিভাগ"
+          }
+        ]
+      }
+    ]
+  },
+  "research": {
+    "enabled": true,
+    "kicker": {
+      "en": "Research",
+      "bn": "গবেষণা"
+    },
+    "heading": {
+      "en": "Thesis & publication",
+      "bn": "থিসিস ও প্রকাশনা"
+    },
+    "tagline": {
+      "en": "Undergraduate research on Bangla speech-to-text, published through IEEE Xplore.",
+      "bn": "বাংলা ভাষার স্পিচ-টু-টেক্সট নিয়ে স্নাতক পর্যায়ের গবেষণা, IEEE Xplore-এ প্রকাশিত।"
+    },
+    "items": [
+      {
+        "badge": {
+          "en": "Bachelor thesis",
+          "bn": "স্নাতক থিসিস"
+        },
+        "title": "A Spell-checker Integrated Machine Learning Based Solution for Speech to Text Conversion",
+        "body": {
+          "en": "We surfaced several previously undocumented issues in training models for the Bangla language, and improved speech-to-text accuracy by <strong>48%</strong> by integrating a spell-checker methodology into the conversion pipeline.",
+          "bn": "বাংলা ভাষার জন্য মডেল প্রশিক্ষণে এমন কিছু সমস্যা আমরা চিহ্নিত করি যা আগে নথিভুক্ত ছিল না, এবং কনভার্সন পাইপলাইনে স্পেল-চেকার পদ্ধতি যুক্ত করে স্পিচ-টু-টেক্সট নির্ভুলতা <strong>৪৮%</strong> বাড়াতে সক্ষম হই।"
+        },
+        "meta": {
+          "en": "Supervisor: Md. Adnanul Islam, Lecturer<br>Department of Computer Science &amp; Engineering, United International University",
+          "bn": "তত্ত্বাবধায়ক: মোঃ আদনানুল ইসলাম, প্রভাষক<br>কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং বিভাগ, ইউনাইটেড ইন্টারন্যাশনাল ইউনিভার্সিটি"
+        },
+        "linkText": "",
+        "linkUrl": ""
+      },
+      {
+        "badge": {
+          "en": "Conference paper",
+          "bn": "কনফারেন্স পেপার"
+        },
+        "title": "ICSSIT 2020 — 3rd International Conference on Smart Systems and Inventive Technology",
+        "body": {
+          "en": "Accepted and presented at ICSSIT 2020, organised by Francis Xavier Engineering College, Tirunelveli, India, 20–22 August 2020.",
+          "bn": "২০–২২ আগস্ট ২০২০ তারিখে ভারতের তিরুনেলভেলিতে ফ্রান্সিস জেভিয়ার ইঞ্জিনিয়ারিং কলেজ আয়োজিত ICSSIT 2020-এ গৃহীত ও উপস্থাপিত।"
+        },
+        "meta": "",
+        "linkText": {
+          "en": "Read on IEEE Xplore",
+          "bn": "IEEE Xplore-এ পড়ুন"
+        },
+        "linkUrl": "https://ieeexplore.ieee.org/document/9214205"
+      }
+    ]
+  },
+  "professionalProjects": {
+    "enabled": true,
+    "kicker": {
+      "en": "Work",
+      "bn": "পেশাগত কাজ"
+    },
+    "heading": {
+      "en": "Professional projects",
+      "bn": "পেশাগত প্রজেক্ট"
+    },
+    "tagline": {
+      "en": "Systems I've built or maintained for clients and employers.",
+      "bn": "নিয়োগকর্তা ও ক্লায়েন্টের জন্য যেসব সিস্টেম তৈরি বা রক্ষণাবেক্ষণ করেছি।"
+    },
+    "items": [
+      {
+        "title": {
+          "en": "MPSC Inventory Management System",
+          "bn": "এমপিএসসি ইনভেন্টরি ম্যানেজমেন্ট সিস্টেম"
+        },
+        "description": {
+          "en": "Inventory and stock management platform built for Mohammadpur Preparatory High School.",
+          "bn": "মোহাম্মদপুর প্রিপারেটরি হাই স্কুলের জন্য তৈরি ইনভেন্টরি ও স্টক ব্যবস্থাপনা প্ল্যাটফর্ম।"
+        },
+        "award": "",
+        "fields": [
+          {
+            "label": {
+              "en": "Stack",
+              "bn": "প্রযুক্তি"
+            },
+            "value": {
+              "en": "ASP.NET Core 3.1 · Entity Framework · MS SQL",
+              "bn": "ASP.NET Core 3.1 · Entity Framework · MS SQL"
+            }
+          },
+          {
+            "label": {
+              "en": "Modules",
+              "bn": "মডিউল"
+            },
+            "value": {
+              "en": "Teacher portal, student portal, admin portal, inventory &amp; stock, report generation",
+              "bn": "শিক্ষক পোর্টাল, শিক্ষার্থী পোর্টাল, অ্যাডমিন পোর্টাল, ইনভেন্টরি ও স্টক, রিপোর্ট তৈরি"
+            }
+          },
+          {
+            "label": {
+              "en": "My role",
+              "bn": "আমার ভূমিকা"
+            },
+            "value": {
+              "en": "Wrote maintainable .NET Core code using onion architecture, resolved solution-wide issues, and built the UI with Bootstrap and ES6.",
+              "bn": "অনিয়ন আর্কিটেকচার ব্যবহার করে রক্ষণাবেক্ষণযোগ্য .NET Core কোড লিখেছি, সমাধানজুড়ে সমস্যা নিরসন করেছি, এবং Bootstrap ও ES6 দিয়ে ইউআই তৈরি করেছি।"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "en": "Internal project",
+            "bn": "অভ্যন্তরীণ প্রজেক্ট"
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": {
+          "en": "IBB Exam Management System",
+          "bn": "আইবিবি পরীক্ষা ব্যবস্থাপনা সিস্টেম"
+        },
+        "description": {
+          "en": "Exam management system and public website for the Institute of Bankers, Bangladesh.",
+          "bn": "ইনস্টিটিউট অব ব্যাংকার্স, বাংলাদেশ-এর জন্য পরীক্ষা ব্যবস্থাপনা সিস্টেম ও ওয়েবসাইট।"
+        },
+        "award": "",
+        "fields": [
+          {
+            "label": {
+              "en": "Stack",
+              "bn": "প্রযুক্তি"
+            },
+            "value": {
+              "en": "ASP.NET Framework · Entity Framework · MS SQL",
+              "bn": "ASP.NET Framework · Entity Framework · MS SQL"
+            }
+          },
+          {
+            "label": {
+              "en": "My role",
+              "bn": "আমার ভূমিকা"
+            },
+            "value": {
+              "en": "Maintained an existing Emerald Techno Ltd. product across front-end and back-end — reCAPTCHA integration, form validation, and Google Analytics to monitor usage and report application health to leadership.",
+              "bn": "এমারেল্ড টেকনো লিমিটেডের একটি চালু পণ্যের ফ্রন্ট-এন্ড ও ব্যাক-এন্ড রক্ষণাবেক্ষণ করেছি — reCAPTCHA সংযোজন, ফর্ম ভ্যালিডেশন, এবং ব্যবহার পর্যবেক্ষণ ও কর্তৃপক্ষকে অ্যাপ্লিকেশনের অবস্থা জানাতে Google Analytics যুক্ত করেছি।"
+            }
+          }
+        ],
+        "tags": [],
+        "links": [
+          {
+            "text": {
+              "en": "Visit site",
+              "bn": "সাইট দেখুন"
+            },
+            "url": "https://online.ibb.org.bd/"
+          }
+        ]
+      }
+    ]
+  },
+  "personalProjects": {
+    "enabled": true,
+    "kicker": {
+      "en": "Side work",
+      "bn": "ব্যক্তিগত কাজ"
+    },
+    "heading": {
+      "en": "Personal projects",
+      "bn": "ব্যক্তিগত প্রজেক্ট"
+    },
+    "tagline": {
+      "en": "Things I built out of curiosity, for coursework, or just to see if they'd work.",
+      "bn": "কৌতূহল থেকে, কোর্সওয়ার্কের জন্য, কিংবা নিছক পরীক্ষা করে দেখতে যা বানিয়েছি।"
+    },
+    "items": [
+      {
+        "title": {
+          "en": "Flex Keyboard",
+          "bn": "ফ্লেক্স কিবোর্ড"
+        },
+        "description": {
+          "en": "An assistive typing tool for people with limited hand mobility. The user wears a glove fitted with flex sensors; the application reads finger movement in real time and types characters as the fingers flex — no conventional keyboard needed.",
+          "bn": "সীমিত হাতের সঞ্চালন ক্ষমতাসম্পন্ন মানুষের জন্য একটি সহায়ক টাইপিং টুল। ব্যবহারকারী ফ্লেক্স সেন্সর বসানো একটি গ্লাভস পরেন; অ্যাপ্লিকেশনটি রিয়েল টাইমে আঙুলের নড়াচড়া পড়ে এবং আঙুল বাঁকানোর সঙ্গে সঙ্গে অক্ষর টাইপ করে — প্রচলিত কিবোর্ডের প্রয়োজন হয় না।"
+        },
+        "award": {
+          "en": "1st place at the university departmental showcase (Microcontroller, Microprocessor &amp; Interfacing) and selected for the GitHub Arctic Code Vault, 2020.",
+          "bn": "বিশ্ববিদ্যালয়ের বিভাগীয় প্রদর্শনীতে (মাইক্রোকন্ট্রোলার, মাইক্রোপ্রসেসর ও ইন্টারফেসিং) প্রথম স্থান, এবং ২০২০ সালের GitHub Arctic Code Vault-এ নির্বাচিত।"
+        },
+        "fields": [
+          {
+            "label": {
+              "en": "Stack",
+              "bn": "প্রযুক্তি"
+            },
+            "value": {
+              "en": "Java · multithreading for per-finger movement detection",
+              "bn": "Java · প্রতিটি আঙুলের নড়াচড়া শনাক্ত করতে মাল্টিথ্রেডিং"
+            }
+          }
+        ],
+        "tags": [],
+        "links": [
+          {
+            "text": {
+              "en": "Source",
+              "bn": "সোর্স কোড"
+            },
+            "url": "https://github.com/araf-15/Flex_Keyboard"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "DevTrack",
+          "bn": "ডেভট্র্যাক"
+        },
+        "description": {
+          "en": "A time and activity tracker in the spirit of TopTracker, built with a mixed team of experienced and new developers for the online training institute DevSkill. It records student activity during remote sessions and reports it back to the trainer.",
+          "bn": "TopTracker ধাঁচের একটি সময় ও কার্যক্রম ট্র্যাকার, অনলাইন প্রশিক্ষণ প্রতিষ্ঠান DevSkill-এর জন্য অভিজ্ঞ ও নবীন ডেভেলপারদের মিশ্র দল নিয়ে তৈরি। দূরবর্তী সেশনে শিক্ষার্থীদের কার্যক্রম রেকর্ড করে প্রশিক্ষককে জানায়।"
+        },
+        "award": "",
+        "fields": [
+          {
+            "label": {
+              "en": "Stack",
+              "bn": "প্রযুক্তি"
+            },
+            "value": {
+              "en": "ASP.NET Core 3.1 · Worker Service · Entity Framework · SQLite",
+              "bn": "ASP.NET Core 3.1 · Worker Service · Entity Framework · SQLite"
+            }
+          }
+        ],
+        "tags": [],
+        "links": [
+          {
+            "text": {
+              "en": "Source",
+              "bn": "সোর্স কোড"
+            },
+            "url": "https://github.com/araf-15/DevTrack"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Awaz",
+          "bn": "আওয়াজ"
+        },
+        "description": {
+          "en": "A PHP blog and news platform with a full admin panel. Authors sign in to their own accounts to publish articles and opinion pieces; readers get the latest posts on the front page.",
+          "bn": "সম্পূর্ণ অ্যাডমিন প্যানেলসহ একটি PHP ব্লগ ও সংবাদ প্ল্যাটফর্ম। লেখকরা নিজ নিজ অ্যাকাউন্টে সাইন ইন করে প্রবন্ধ ও মতামত প্রকাশ করেন; পাঠকরা প্রথম পাতায় সর্বশেষ লেখা পান।"
+        },
+        "award": "",
+        "fields": [
+          {
+            "label": {
+              "en": "Stack",
+              "bn": "প্রযুক্তি"
+            },
+            "value": {
+              "en": "PHP · JavaScript · jQuery",
+              "bn": "PHP · JavaScript · jQuery"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "en": "Archived",
+            "bn": "আর্কাইভকৃত"
+          }
+        ],
+        "links": []
+      }
+    ]
+  },
+  "contact": {
+    "enabled": true,
+    "kicker": {
+      "en": "Contact",
+      "bn": "যোগাযোগ"
+    },
+    "heading": {
+      "en": "Let's talk",
+      "bn": "আসুন কথা বলি"
+    },
+    "tagline": {
+      "en": "Got a role, a project, or a question? Send a message — just double-check your email address so I can reply.",
+      "bn": "কোনো চাকরি, প্রজেক্ট বা প্রশ্ন আছে? বার্তা পাঠান — শুধু ইমেইল ঠিকানাটা মিলিয়ে নিন যাতে উত্তর দিতে পারি।"
+    },
+    "showForm": true,
+    "formEndpoint": "",
+    "items": [
+      {
+        "icon": "pin",
+        "label": {
+          "en": "Location",
+          "bn": "ঠিকানা"
+        },
+        "value": {
+          "en": "Shewrapara, Mirpur, Dhaka 1216, Bangladesh",
+          "bn": "শেওড়াপাড়া, মিরপুর, ঢাকা ১২১৬, বাংলাদেশ"
+        },
+        "url": ""
+      },
+      {
+        "icon": "mail",
+        "label": {
+          "en": "Email",
+          "bn": "ইমেইল"
+        },
+        "value": "araf.hasan15@gmail.com",
+        "url": "mailto:araf.hasan15@gmail.com"
+      },
+      {
+        "icon": "phone",
+        "label": {
+          "en": "Phone",
+          "bn": "ফোন"
+        },
+        "value": "+880 1863 666925",
+        "url": "tel:+8801863666925"
+      },
+      {
+        "icon": "github",
+        "label": {
+          "en": "GitHub",
+          "bn": "গিটহাব"
+        },
+        "value": "github.com/araf-15",
+        "url": "https://github.com/araf-15"
+      }
+    ]
+  },
+  "footer": {
+    "copyrightName": "Md. Araf Hasan",
+    "note": {
+      "en": "Built with plain HTML, CSS & JavaScript.",
+      "bn": "সাধারণ HTML, CSS ও JavaScript দিয়ে তৈরি।"
+    }
+  },
+  "nav": [
+    {
+      "label": {
+        "en": "About",
+        "bn": "পরিচিতি"
+      },
+      "href": "#about"
+    },
+    {
+      "label": {
+        "en": "Skills",
+        "bn": "দক্ষতা"
+      },
+      "href": "#skills"
+    },
+    {
+      "label": {
+        "en": "Experience",
+        "bn": "অভিজ্ঞতা"
+      },
+      "href": "#experience"
+    },
+    {
+      "label": {
+        "en": "Research",
+        "bn": "গবেষণা"
+      },
+      "href": "#research"
+    },
+    {
+      "label": {
+        "en": "Projects",
+        "bn": "প্রজেক্ট"
+      },
+      "href": "#projects"
+    },
+    {
+      "label": {
+        "en": "Contact",
+        "bn": "যোগাযোগ"
+      },
+      "href": "#contact"
+    }
+  ],
+  "admin": {
+    "username": "araf15",
+    "password": "araf.hasan",
+    "repo": "araf-15/araf-15.github.io",
+    "branch": "master",
+    "configPath": "assets/config.json"
+  },
+  "i18n": {
+    "enabled": true,
+    "default": "en",
+    "fallback": "en",
+    "languages": [
+      {
+        "code": "en",
+        "label": "EN"
+      },
+      {
+        "code": "bn",
+        "label": "বাং"
+      }
+    ]
+  }
+}
