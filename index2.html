@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Md. Araf Hasan — Software Engineer</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+  <meta name="author" content="Md. Araf Hasan">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Md. Araf Hasan — Software Engineer">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="assets/img/ProfileImage.jpeg">
+
+  <link rel="icon" href="assets/img/araf-favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       Tokens
+       ============================================================ */
+    :root {
+      --bg: #0a1216;
+      --bg-soft: #101c22;
+      --surface: rgba(255, 255, 255, .04);
+      --surface-2: rgba(255, 255, 255, .07);
+      --line: rgba(255, 255, 255, .10);
+      --text: #e6f1ef;
+      --muted: #93a8a6;
+      --accent: #2dd4bf;
+      --accent-2: #34d399;
+      --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent);
+      --on-accent: #05201c;
+      --font-sans: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 16px;
+      --shadow: 0 18px 50px -22px rgba(0, 0, 0, .8);
+      --max: 1080px;
+      --nav-h: 68px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6faf9;
+      --bg-soft: #ffffff;
+      --surface: rgba(6, 46, 42, .035);
+      --surface-2: rgba(6, 46, 42, .07);
+      --line: rgba(6, 46, 42, .12);
+      --text: #0d1f1c;
+      --muted: #55706c;
+      --accent: #0d9488;
+      --accent-2: #059669;
+      --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+      --on-accent: #ffffff;
+      --shadow: 0 18px 45px -26px rgba(13, 31, 28, .40);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Bengali sits lower and needs a little more room to breathe */
+    html[lang="bn"] body { line-height: 1.85; }
+    html[lang="bn"] .hero h1 { line-height: 1.28; letter-spacing: -.01em; }
+    html[lang="bn"] .sec-head h2 { letter-spacing: -.01em; }
+    html[lang="bn"] .stat .l,
+    html[lang="bn"] .info-item h4 { letter-spacing: .02em; }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(620px 420px at 12% -6%, var(--accent-soft), transparent 65%),
+        radial-gradient(560px 400px at 92% 8%, color-mix(in srgb, var(--accent-2) 11%, transparent), transparent 62%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    ::selection { background: var(--accent); color: var(--on-accent); }
+
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; position: relative; z-index: 1; }
+
+    /* ============================================================
+       Nav
+       ============================================================ */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s ease;
+    }
+    header.nav.stuck { border-bottom-color: var(--line); }
+
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; }
+    .brand .dot {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center;
+      color: var(--on-accent); font-size: 13px; font-weight: 800;
+      flex: none;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface); }
+    .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .icon-btn {
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background .2s, transform .2s, border-color .2s;
+    }
+    .icon-btn:hover { background: var(--surface-2); border-color: var(--accent); transform: translateY(-1px); }
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    #menuBtn { display: none; }
+
+    /* language switch */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 3px;
+      gap: 2px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 0 10px;
+      height: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button.on {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .lang-switch button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .lang-switch button[lang="bn"] { font-family: var(--font-sans); }
+
+    /* ============================================================
+       Hero
+       ============================================================ */
+    .hero { padding: 84px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: center; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .pulse {
+      width: 7px; height: 7px; border-radius: 50%; background: #35d07f;
+      box-shadow: 0 0 0 0 rgba(53, 208, 127, .6);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 9px rgba(53, 208, 127, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(53, 208, 127, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.4vw, 3.85rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      margin: 0 0 16px;
+    }
+    .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .hero .role {
+      font-family: var(--font-mono);
+      font-size: clamp(.95rem, 2vw, 1.12rem);
+      color: var(--accent);
+      margin: 0 0 18px;
+      min-height: 1.7em;
+    }
+    .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero p.lede { color: var(--muted); font-size: 1.04rem; max-width: 56ch; margin: 0 0 30px; }
+
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600; font-size: 14.5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+    }
+    .btn svg { width: 17px; height: 17px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--on-accent);
+      box-shadow: 0 12px 30px -12px var(--accent);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -12px var(--accent); }
+    .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--surface-2); transform: translateY(-2px); }
+
+    .socials { display: flex; gap: 8px; margin-top: 26px; flex-wrap: wrap; }
+
+    .avatar-wrap { position: relative; }
+    .avatar {
+      width: 260px; height: 260px;
+      border-radius: 26px;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+    .avatar-wrap::after {
+      content: '';
+      position: absolute; inset: -18px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      opacity: .16;
+      filter: blur(30px);
+      z-index: -1;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 58px;
+    }
+    .stat {
+      background: var(--bg);
+      padding: 22px 20px;
+      text-align: center;
+      position: relative;
+      display: block;
+    }
+    .stat .n { font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; transition: color .2s; }
+    .stat .l { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; transition: color .2s; }
+
+    /* clickable stats jump to their section */
+    .stat-link { cursor: pointer; transition: background .2s; }
+    .stat-link:hover,
+    .stat-link:focus-visible { background: var(--accent-soft); outline: none; }
+    .stat-link:hover .n,
+    .stat-link:focus-visible .n { color: var(--accent); }
+    .stat-link:hover .l,
+    .stat-link:focus-visible .l { color: var(--text); }
+    .stat-link:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+
+    .stat-go {
+      position: absolute;
+      right: 10px; bottom: 8px;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity .2s, transform .2s;
+      line-height: 0;
+    }
+    .stat-go svg { width: 14px; height: 14px; }
+    .stat-link:hover .stat-go,
+    .stat-link:focus-visible .stat-go { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       Sections
+       ============================================================ */
+    section { padding: 76px 0; position: relative; z-index: 1; }
+
+    .sec-head { margin-bottom: 40px; }
+    .sec-head .kicker {
+      font-family: var(--font-mono);
+      font-size: 13px; color: var(--accent);
+      letter-spacing: .04em; margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.7rem, 3.4vw, 2.2rem);
+      letter-spacing: -.03em; font-weight: 800;
+      margin: 0 0 10px;
+    }
+    .sec-head p { color: var(--muted); margin: 0; max-width: 62ch; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color .25s, transform .25s, background .25s;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-3px); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+    .about-grid p { color: var(--muted); }
+    .facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+    .facts li { font-size: 14.5px; display: flex; gap: 8px; }
+    .facts b { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .facts span { color: var(--muted); word-break: break-word; }
+
+    /* Skills */
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .skill-card h3 { font-size: 1rem; margin: 0; display: flex; align-items: center; gap: 10px; }
+    .skill-card .ico {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; flex: none;
+    }
+    .skill-card .ico svg { width: 16px; height: 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: color .2s, border-color .2s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+
+    /* Timeline */
+    .tl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; }
+    .tl-title {
+      font-size: 13px; font-family: var(--font-mono);
+      text-transform: uppercase; letter-spacing: .08em;
+      color: var(--accent); margin: 0 0 22px;
+    }
+    .tl { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 1px solid var(--line); }
+    .tl > li { position: relative; padding-bottom: 30px; }
+    .tl > li:last-child { padding-bottom: 0; }
+    .tl > li::before {
+      content: '';
+      position: absolute; left: -32px; top: 7px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+    .tl h4 { margin: 0 0 3px; font-size: 1.02rem; font-weight: 650; }
+    .tl .org { color: var(--accent); font-size: 14px; font-weight: 500; }
+    .tl .when {
+      display: inline-block; margin: 6px 0 8px;
+      font-family: var(--font-mono); font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2); border: 1px solid var(--line);
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .tl ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.2px; }
+    .tl ul li { padding-bottom: 5px; }
+    .tl .addr { font-size: 12.5px; color: var(--muted); }
+
+    /* Research */
+    .research-grid { display: grid; gap: 18px; }
+    .research h3 { margin: 0 0 8px; font-size: 1.12rem; letter-spacing: -.01em; line-height: 1.45; }
+    .research p { color: var(--muted); margin: 0 0 12px; font-size: 14.8px; }
+    .meta { font-size: 13.5px; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono); font-size: 11.5px;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      margin-bottom: 12px;
+    }
+
+    /* Projects */
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .proj { display: flex; flex-direction: column; }
+    .proj h3 { margin: 0 0 8px; font-size: 1.1rem; letter-spacing: -.015em; }
+    .proj .desc { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+    .proj .kv { font-size: 13.8px; color: var(--muted); margin: 0 0 8px; }
+    .proj .kv b { color: var(--text); font-weight: 600; }
+    .proj .foot { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .link-out {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; font-weight: 600; color: var(--accent);
+    }
+    .link-out svg { width: 14px; height: 14px; }
+    .link-out:hover { text-decoration: underline; }
+    .award {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 13.5px; color: var(--muted);
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;
+    }
+    .award svg { width: 15px; height: 15px; color: #f0b429; flex: none; margin-top: 3px; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; }
+    .info-list { display: grid; gap: 14px; }
+    .info-item { display: flex; gap: 14px; align-items: flex-start; }
+    .info-item .ico {
+      width: 40px; height: 40px; flex: none; border-radius: 11px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center;
+    }
+    .info-item .ico svg { width: 17px; height: 17px; }
+    .info-item h4 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+    .info-item p { margin: 2px 0 0; font-size: 14.8px; word-break: break-word; }
+
+    form { display: grid; gap: 14px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { font-size: 13px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit; font-size: 14.5px;
+      transition: border-color .2s, background .2s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); background: var(--surface-2); }
+    textarea { resize: vertical; min-height: 130px; }
+    .form-note { font-size: 13px; color: var(--muted); margin: 0; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      position: relative; z-index: 1;
+    }
+    .foot-inner { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+    .foot-inner p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    #toTop {
+      position: fixed; right: 22px; bottom: 22px; z-index: 40;
+      width: 44px; height: 44px; border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--bg-soft); color: var(--text);
+      display: grid; place-items: center; cursor: pointer;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      box-shadow: var(--shadow);
+    }
+    #toTop.show { opacity: 1; pointer-events: auto; }
+    #toTop:hover { transform: translateY(-3px); border-color: var(--accent); }
+    #toTop svg { width: 18px; height: 18px; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* boot / error states */
+    #boot {
+      min-height: 60vh; display: grid; place-items: center; text-align: center;
+      color: var(--muted); font-size: 14.5px; gap: 12px;
+    }
+    .spinner {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--line); border-top-color: var(--accent);
+      animation: spin .8s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ============================================================
+       Responsive
+       ============================================================ */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .avatar-wrap { order: -1; }
+      .avatar { width: 180px; height: 180px; border-radius: 22px; }
+      .about-grid, .tl-grid, .contact-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      #menuBtn { display: grid; }
+      .nav-links {
+        position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 2px;
+        background: var(--bg-soft);
+        border-bottom: 1px solid var(--line);
+        padding: 12px;
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 14px; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 32px); }
+      section { padding: 56px 0; }
+      .hero { padding: 52px 0 40px; }
+      .facts, .row2 { grid-template-columns: 1fr; }
+      .card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a id="top"></a>
+
+  <!-- Everything below is rendered from assets/config.json -->
+  <div id="app">
+    <div id="boot">
+      <div>
+        <div class="spinner"></div>
+        Loading…
+      </div>
+    </div>
+  </div>
+
+  <button id="toTop" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       Icon library
+       ============================================================ */
+    var S = function (d, fill) {
+      return '<svg viewBox="0 0 24 24" fill="' + (fill ? 'currentColor' : 'none') +
+             '" stroke="' + (fill ? 'none' : 'currentColor') +
+             '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+    };
+
+    var ICONS = {
+      github:   S('<path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>', true),
+      linkedin: S('<path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.24 8.25h4.5V24h-4.5V8.25zM8.34 8.25h4.31v2.15h.06c.6-1.14 2.07-2.35 4.26-2.35 4.56 0 5.4 3 5.4 6.9V24h-4.5v-7.9c0-1.88-.03-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.17V24h-4.5V8.25z"/>', true),
+      twitter:  S('<path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>'),
+      facebook: S('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
+      instagram:S('<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/>'),
+      mail:     S('<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>'),
+      phone:    S('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+      pin:      S('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'),
+      globe:    S('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'),
+      code:     S('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'),
+      layers:   S('<path d="M12 2 2 7l10 5 10-5-10-5z"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'),
+      database: S('<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>'),
+      cloud:    S('<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>'),
+      pen:      S('<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>'),
+      monitor:  S('<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>'),
+      cpu:      S('<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>'),
+      briefcase:S('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'),
+      award:    S('<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>'),
+      external: S('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'),
+      arrow:    S('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'),
+      arrowDown:S('<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'),
+      send:     S('<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'),
+      moon:     S('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'),
+      sun:      S('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+      menu:     S('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>')
+    };
+
+    function icon(name) { return ICONS[name] || ICONS.globe; }
+
+    /* ============================================================
+       Helpers
+       ============================================================ */
+    /* ------------------------------------------------------------
+       Language
+
+       Any content value in config.json may be either a plain
+       string (same in every language) or { "en": …, "bn": … }.
+       T() resolves it. Because esc() and rich() both run through
+       T(), every rendered string is language-aware automatically.
+       ------------------------------------------------------------ */
+    var LANG = 'en';
+    var FALLBACK = 'en';
+
+    function T(v) {
+      if (v == null) return '';
+      if (typeof v === 'object' && !Array.isArray(v)) {
+        if (has(v[LANG])) return v[LANG];
+        if (has(v[FALLBACK])) return v[FALLBACK];
+        for (var k in v) if (has(v[k])) return v[k];
+        return '';
+      }
+      return v;
+    }
+
+    function esc(s) {
+      return String(T(s) == null ? '' : T(s))
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    // rich() allows the small set of inline HTML we intentionally store in config
+    function rich(s) { s = T(s); return s == null ? '' : String(s); }
+
+    function attr(s) { return esc(s); }
+
+    function has(v) { return v != null && String(v).trim() !== ''; }
+
+    function extAttrs(url) {
+      return /^(https?:)?\/\//i.test(url || '') ? ' target="_blank" rel="noopener"' : '';
+    }
+
+    /* ============================================================
+       Section renderers
+       ============================================================ */
+    function langs(c) {
+      var i = (c.i18n && c.i18n.languages) || [];
+      return i.length ? i : [{ code: 'en', label: 'EN' }, { code: 'bn', label: 'বাং' }];
+    }
+
+    function langSwitch(c) {
+      if (c.i18n && c.i18n.enabled === false) return '';
+      var list = langs(c);
+      if (list.length < 2) return '';
+
+      return '<div class="lang-switch" role="group" aria-label="Language">' +
+        list.map(function (l) {
+          return '<button type="button" data-lang="' + attr(l.code) + '"' +
+                 (l.code === LANG ? ' class="on" aria-current="true"' : '') +
+                 ' lang="' + attr(l.code) + '">' + esc(l.label) + '</button>';
+        }).join('') +
+      '</div>';
+    }
+
+    function renderNav(c) {
+      var links = (c.nav || []).map(function (n) {
+        return '<a href="' + attr(n.href) + '">' + esc(n.label) + '</a>';
+      }).join('');
+
+      return '' +
+      '<header class="nav" id="nav">' +
+        '<div class="wrap nav-inner">' +
+          '<a href="#top" class="brand">' +
+            '<span class="dot">' + esc(c.profile.initials || '') + '</span>' +
+            '<span>' + esc(c.profile.brandName || c.profile.name) + '</span>' +
+          '</a>' +
+          '<nav class="nav-links" id="navLinks">' + links + '</nav>' +
+          '<div class="nav-actions">' +
+            langSwitch(c) +
+            '<button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme"></button>' +
+            '<button class="icon-btn" id="menuBtn" aria-label="Menu">' + icon('menu') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</header>';
+    }
+
+    function renderHero(c) {
+      var p = c.profile;
+
+      var socials = (c.social || []).filter(function (s) { return has(s.url); }).map(function (s) {
+        return '<a class="icon-btn" href="' + attr(s.url) + '"' + extAttrs(s.url) +
+               ' aria-label="' + attr(s.label) + '" title="' + attr(s.label) + '">' + icon(s.icon) + '</a>';
+      }).join('');
+
+      var stats = (c.stats || []).map(function (s) {
+        var v = s.auto === 'yearsExperience' ? computeYears(c.careerStart) : s.value;
+        var href = statHref(s);
+        var inner = '<div class="n">' + esc(v) + '</div><div class="l">' + esc(s.label) + '</div>' +
+                    (href ? '<span class="stat-go">' + icon('arrowDown') + '</span>' : '');
+        return href
+          ? '<a class="stat stat-link" href="' + attr(href) + '"' + extAttrs(href) + '>' + inner + '</a>'
+          : '<div class="stat">' + inner + '</div>';
+      }).join('');
+
+      return '' +
+      '<div class="hero">' +
+        '<div class="wrap hero-grid">' +
+          '<div>' +
+            (p.showAvailability
+              ? '<span class="eyebrow"><span class="pulse"></span> ' + esc(p.availabilityText) + '</span>'
+              : '') +
+            '<h1>' + esc(p.greeting) + ' <span class="grad">' + esc(p.name) + '</span></h1>' +
+            '<p class="role"><span id="typed"></span><span class="caret"></span></p>' +
+            '<p class="lede">' + rich(p.lede) + '</p>' +
+            '<div class="cta">' +
+              (p.primaryCta && has(p.primaryCta.label)
+                ? '<a href="' + attr(p.primaryCta.href) + '" class="btn btn-primary">' + esc(p.primaryCta.label) + icon('arrow') + '</a>'
+                : '') +
+              (p.secondaryCta && has(p.secondaryCta.label)
+                ? '<a href="' + attr(p.secondaryCta.href) + '" class="btn btn-ghost">' + icon('mail') + esc(p.secondaryCta.label) + '</a>'
+                : '') +
+            '</div>' +
+            '<div class="socials">' + socials + '</div>' +
+          '</div>' +
+          '<div class="avatar-wrap">' +
+            '<img src="' + attr(p.image) + '" alt="' + attr(p.name) + '" class="avatar">' +
+          '</div>' +
+        '</div>' +
+        (stats ? '<div class="wrap"><div class="stats reveal">' + stats + '</div></div>' : '') +
+      '</div>';
+    }
+
+    /* ------------------------------------------------------------
+       Where a stat card jumps to.
+
+       config wins:
+         href: "#projects"  -> link there
+         href: ""           -> deliberately not clickable
+         href missing       -> guess from the label, so the strip
+                               still works on an older config
+       ------------------------------------------------------------ */
+    var STAT_GUESS = [
+      [/experien|compan|year|role|job/i, '#experience'],
+      [/project|shipp|built|app/i,       '#projects'],
+      [/publicat|paper|research|thesis|ieee/i, '#research'],
+      [/skill|tech|stack|language/i,     '#skills'],
+      [/award|certific|degree|educat/i,  '#experience']
+    ];
+
+    function statHref(s) {
+      if (s && Object.prototype.hasOwnProperty.call(s, 'href')) {
+        return has(s.href) ? s.href : '';        // explicit choice, including "off"
+      }
+      var label = (s && s.label) || '';
+      for (var i = 0; i < STAT_GUESS.length; i++) {
+        if (STAT_GUESS[i][0].test(label)) return STAT_GUESS[i][1];
+      }
+      return '';
+    }
+
+    function head(sec, n) {
+      return '<div class="sec-head reveal">' +
+        (has(sec.kicker) ? '<div class="kicker">' + pad(n) + ' — ' + esc(sec.kicker) + '</div>' : '') +
+        '<h2>' + esc(sec.heading) + '</h2>' +
+        (has(sec.tagline) ? '<p>' + rich(sec.tagline) + '</p>' : '') +
+      '</div>';
+    }
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function renderAbout(c, n) {
+      var a = c.about;
+      var paras = (a.paragraphs || []).map(function (t) { return '<p>' + rich(t) + '</p>'; }).join('');
+      var facts = (a.facts || []).map(function (f) {
+        var v = f.auto === 'age' ? computeAge(a.birthday) : f.value;
+        return '<li><b>' + esc(f.label) + ':</b> <span>' + rich(v) + '</span></li>';
+      }).join('');
+
+      return '<section id="about">' +
+        '<div class="wrap">' + head(a, n) +
+          '<div class="about-grid reveal">' +
+            '<div>' + paras + '</div>' +
+            (facts ? '<div class="card"><ul class="facts">' + facts + '</ul></div>' : '') +
+          '</div>' +
+        '</div>' +
+      '</section>';
+    }
+
+    function renderSkills(c, n) {
+      var s = c.skills;
+      var cards = (s.groups || []).map(function (g) {
+        var chips = (g.items || []).map(function (i) { return '<span class="chip">' + esc(i) + '</span>'; }).join('');
+        return '<div class="card skill-card reveal">' +
+          '<h3><span class="ico">' + icon(g.icon) + '</span>' + esc(g.title) + '</h3>' +
+          '<div class="chips">' + chips + '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<section id="skills"><div class="wrap">' + head(s, n) +
+        '<div class="skill-grid">' + cards + '</div>' +
+      '</div></section>';
+    }
+
+    function tlItem(it) {
+      var points = (it.points || []).map(function (p) { return '<li>' + rich(p) + '</li>'; }).join('');
+      var org = has(it.orgUrl)
+        ? '<a href="' + attr(it.orgUrl) + '"' + extAttrs(it.orgUrl) + '>' + esc(it.org) + '</a>'
+        : esc(it.org);
+
+      return '<li>' +
+        '<h4>' + esc(it.title) + '</h4>' +
+        (has(it.org) ? '<div class="org">' + org + '</div>' : '') +
+        (has(it.period) ? '<span class="when">' + esc(it.period) + '</span>' : '') +
+        (has(it.address) ? '<div class="addr">' + esc(it.address) + '</div>' : '') +
+        (points ? '<ul>' + points + '</ul>' : '') +
+      '</li>';
+    }
+
+    function renderExperience(c, n) {
+      var e = c.experience;
+      return '<section id="experience"><div class="wrap">' + head(e, n) +
+        '<div class="tl-grid">' +
+          '<div class="reveal">' +
+            '<p class="tl-title">' + esc(e.jobsTitle || 'Experience') + '</p>' +
+            '<ul class="tl">' + (e.jobs || []).map(tlItem).join('') + '</ul>' +
+          '</div>' +
+          '<div class="reveal">' +
+            '<p class="tl-title">' + esc(e.educationTitle || 'Education') + '</p>' +
+            '<ul class="tl">' + (e.education || []).map(tlItem).join('') + '</ul>' +
+          '</div>' +
+        '</div>' +
+      '</div></section>';
+    }
+
+    function renderResearch(c, n) {
+      var r = c.research;
+      var items = (r.items || []).map(function (it) {
+        return '<div class="card research reveal">' +
+          (has(it.badge) ? '<span class="badge">' + esc(it.badge) + '</span>' : '') +
+          '<h3>' + esc(it.title) + '</h3>' +
+          (has(it.body) ? '<p>' + rich(it.body) + '</p>' : '') +
+          (has(it.meta) ? '<div class="meta">' + rich(it.meta) + '</div>' : '') +
+          (has(it.linkUrl)
+            ? '<a class="link-out" href="' + attr(it.linkUrl) + '"' + extAttrs(it.linkUrl) + '>' +
+              esc(it.linkText || 'Read more') + icon('external') + '</a>'
+            : '') +
+        '</div>';
+      }).join('');
+
+      return '<section id="research"><div class="wrap">' + head(r, n) +
+        '<div class="research-grid">' + items + '</div>' +
+      '</div></section>';
+    }
+
+    function projCards(items) {
+      return (items || []).map(function (p) {
+        var fields = (p.fields || []).map(function (f) {
+          return '<p class="kv"><b>' + esc(f.label) + ':</b> ' + rich(f.value) + '</p>';
+        }).join('');
+        var links = (p.links || []).filter(function (l) { return has(l.url); }).map(function (l) {
+          return '<a class="link-out" href="' + attr(l.url) + '"' + extAttrs(l.url) + '>' +
+                 esc(l.text || 'Link') + icon('external') + '</a>';
+        }).join('');
+        var tags = (p.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
+        var foot = links + tags;
+
+        return '<div class="card proj reveal">' +
+          '<h3>' + esc(p.title) + '</h3>' +
+          (has(p.description) ? '<p class="desc">' + rich(p.description) + '</p>' : '') +
+          (has(p.award) ? '<div class="award">' + icon('award') + '<span>' + rich(p.award) + '</span></div>' : '') +
+          fields +
+          (foot ? '<div class="foot">' + foot + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function renderProjects(c, n1, n2) {
+      var pro = c.professionalProjects || {};
+      var per = c.personalProjects || {};
+      var out = '<section id="projects"><div class="wrap">';
+
+      if (pro.enabled !== false) {
+        out += head(pro, n1) + '<div class="proj-grid">' + projCards(pro.items) + '</div>';
+      }
+      if (per.enabled !== false) {
+        out += '<div style="margin-top:72px">' + head(per, n2) + '</div>' +
+               '<div class="proj-grid">' + projCards(per.items) + '</div>';
+      }
+      return out + '</div></section>';
+    }
+
+    function renderContact(c, n) {
+      var ct = c.contact;
+      var info = (ct.items || []).map(function (i) {
+        var val = has(i.url)
+          ? '<a href="' + attr(i.url) + '"' + extAttrs(i.url) + '>' + esc(i.value) + '</a>'
+          : esc(i.value);
+        return '<div class="info-item">' +
+          '<span class="ico">' + icon(i.icon) + '</span>' +
+          '<div><h4>' + esc(i.label) + '</h4><p>' + val + '</p></div>' +
+        '</div>';
+      }).join('');
+
+      var mailTo = (ct.items || []).filter(function (i) { return i.icon === 'mail'; })[0];
+      var mailAddr = mailTo ? mailTo.value : '';
+
+      var form = ct.showForm === false ? '' :
+        '<div class="card reveal">' +
+          '<form id="contactForm" method="POST"' +
+            (has(ct.formEndpoint) ? ' action="' + attr(ct.formEndpoint) + '"' : '') +
+            ' data-mail="' + attr(mailAddr) + '">' +
+            '<div class="row2">' +
+              '<div><label for="name">Your name</label><input type="text" id="name" name="name" required></div>' +
+              '<div><label for="email">Your email</label><input type="email" id="email" name="email" required></div>' +
+            '</div>' +
+            '<div><label for="subject">Subject</label><input type="text" id="subject" name="subject" required></div>' +
+            '<div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>' +
+            '<button type="submit" class="btn btn-primary" style="justify-self:start">Send message' + icon('send') + '</button>' +
+            (has(ct.formEndpoint) ? '' :
+              '<p class="form-note">No form service configured — this opens your email client instead.</p>') +
+          '</form>' +
+        '</div>';
+
+      return '<section id="contact"><div class="wrap">' + head(ct, n) +
+        '<div class="contact-grid">' +
+          '<div class="reveal"><div class="info-list">' + info + '</div></div>' +
+          form +
+        '</div>' +
+      '</div></section>';
+    }
+
+    function renderFooter(c) {
+      var f = c.footer || {};
+      return '<footer><div class="wrap foot-inner">' +
+        '<p>&copy; ' + new Date().getFullYear() + ' ' + esc(f.copyrightName || c.profile.name) + '. All rights reserved.</p>' +
+        (has(f.note) ? '<p>' + esc(f.note) + '</p>' : '') +
+      '</div></footer>';
+    }
+
+    /* ============================================================
+       Computed values
+       ============================================================ */
+    function computeAge(dob) {
+      if (!dob) return '';
+      var d = new Date(dob), now = new Date();
+      var a = now.getFullYear() - d.getFullYear();
+      var m = now.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < d.getDate())) a--;
+      return a;
+    }
+    function computeYears(start) {
+      if (!start) return '';
+      var s = new Date(start), now = new Date();
+      return Math.max(0, Math.floor((now - s) / (365.25 * 24 * 3600 * 1000))) + '+';
+    }
+
+    /* ============================================================
+       Build page
+       ============================================================ */
+    var CFG = null;          // kept so we can re-render on a language switch
+    var winWired = false;    // window-level listeners must only be attached once
+    var navLinkEls = [], navSectionEls = [];
+    var typedGen = 0;        // cancels the typing loop from a previous render
+    var firstBuild = true;
+
+    function initLang(c) {
+      var codes = langs(c).map(function (l) { return l.code; });
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+
+      FALLBACK = (c.i18n && c.i18n.fallback) || codes[0] || 'en';
+
+      var want = saved || (c.i18n && c.i18n.default) || codes[0] || 'en';
+      LANG = codes.indexOf(want) === -1 ? (codes[0] || 'en') : want;
+      document.documentElement.setAttribute('lang', LANG);
+    }
+
+    function setLang(code) {
+      if (code === LANG) return;
+      LANG = code;
+      try { localStorage.setItem('lang', code); } catch (e) {}
+      document.documentElement.setAttribute('lang', code);
+
+      var y = window.scrollY;
+      build(CFG);
+      window.scrollTo({ top: y });   // stay where the reader was
+    }
+
+    function build(c) {
+      CFG = c;
+
+      // meta
+      if (c.meta) {
+        if (has(c.meta.title)) document.title = c.meta.title;
+        setMeta('name', 'description', c.meta.description);
+        setMeta('name', 'keywords', c.meta.keywords);
+        setMeta('property', 'og:title', c.meta.title);
+        setMeta('property', 'og:description', c.meta.description);
+        setMeta('property', 'og:image', c.profile && c.profile.image);
+      }
+
+      applyFonts(c);
+      applyTheme(c.theme);
+
+      var n = 1, html = renderNav(c) + renderHero(c);
+
+      if (!c.about || c.about.enabled !== false)    html += renderAbout(c, n++);
+      if (!c.skills || c.skills.enabled !== false)  html += renderSkills(c, n++);
+      if (!c.experience || c.experience.enabled !== false) html += renderExperience(c, n++);
+      if (!c.research || c.research.enabled !== false)     html += renderResearch(c, n++);
+
+      var proOn = !c.professionalProjects || c.professionalProjects.enabled !== false;
+      var perOn = !c.personalProjects || c.personalProjects.enabled !== false;
+      if (proOn || perOn) {
+        var n1 = proOn ? n++ : 0;
+        var n2 = perOn ? n++ : 0;
+        html += renderProjects(c, n1, n2);
+      }
+
+      if (!c.contact || c.contact.enabled !== false) html += renderContact(c, n++);
+      html += renderFooter(c);
+
+      document.getElementById('app').innerHTML = html;
+      wire(c);
+    }
+
+    /* ------------------------------------------------------------
+       Theme presets — whichever preset has "active": true wins.
+       Falls back to legacy theme.accent / theme.accent2 if there
+       are no presets at all.
+       ------------------------------------------------------------ */
+    var VARMAP = {
+      accent: '--accent', accent2: '--accent-2', onAccent: '--on-accent',
+      bg: '--bg', bgSoft: '--bg-soft', text: '--text', muted: '--muted'
+    };
+
+    function activePreset(theme) {
+      var list = (theme && theme.presets) || [];
+      if (!list.length) return null;
+      var found = null;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && list[i].active) { found = list[i]; break; }
+      }
+      return found || list[0];
+    }
+
+    function declFor(mode) {
+      var out = '';
+      for (var k in VARMAP) {
+        if (mode && has(mode[k])) out += VARMAP[k] + ':' + mode[k] + ';';
+      }
+      return out;
+    }
+
+    /* ------------------------------------------------------------
+       Fonts
+
+       Each slot (latin / bangla / mono) either points at font files
+       you host yourself in assets/fonts, or names a Google family.
+       Local files win — drop a .woff2/.ttf in, list it, done.
+       ------------------------------------------------------------ */
+    var FONT_FORMAT = { woff2: 'woff2', woff: 'woff', ttf: 'truetype', otf: 'opentype' };
+
+    function fontFormat(url) {
+      var m = String(url).toLowerCase().match(/\.(woff2|woff|ttf|otf)(\?|$)/);
+      return m ? FONT_FORMAT[m[1]] : 'truetype';
+    }
+
+    function quoteFamily(f) {
+      return /^[a-zA-Z0-9-]+$/.test(f) ? f : '"' + f + '"';
+    }
+
+    function applyFonts(c) {
+      var f = c.fonts;
+      if (!f) return;
+
+      var css = '', googleParts = [];
+
+      ['latin', 'bangla', 'mono'].forEach(function (slot) {
+        var d = f[slot];
+        if (!d || !has(d.family)) return;
+
+        var files = (d.files || []).filter(function (x) { return x && has(x.url); });
+
+        if (files.length) {
+          files.forEach(function (file) {
+            css += '@font-face{' +
+              'font-family:' + quoteFamily(d.family) + ';' +
+              'src:url("' + file.url + '") format("' + fontFormat(file.url) + '");' +
+              'font-weight:' + (file.weight || '400') + ';' +
+              'font-style:' + (file.style || 'normal') + ';' +
+              'font-display:swap;' +
+              (slot === 'bangla' ? 'unicode-range:U+0980-09FF,U+200C-200D,U+25CC;' : '') +
+            '}';
+          });
+        } else if (has(d.google)) {
+          googleParts.push(d.google);
+        }
+      });
+
+      // text stack: latin first, Bengali picks up anything the first font lacks
+      var stack = [];
+      if (f.latin && has(f.latin.family))  stack.push(quoteFamily(f.latin.family));
+      if (f.bangla && has(f.bangla.family)) stack.push(quoteFamily(f.bangla.family));
+      stack.push('system-ui', '-apple-system', '"Segoe UI"', 'sans-serif');
+
+      var mono = [];
+      if (f.mono && has(f.mono.family)) mono.push(quoteFamily(f.mono.family));
+      mono.push('ui-monospace', 'monospace');
+
+      css += ':root{--font-sans:' + stack.join(',') + ';--font-mono:' + mono.join(',') + ';}';
+
+      // when reading Bengali, put the Bengali face first
+      if (f.bangla && has(f.bangla.family)) {
+        var bnStack = [quoteFamily(f.bangla.family)];
+        if (f.latin && has(f.latin.family)) bnStack.push(quoteFamily(f.latin.family));
+        bnStack.push('system-ui', 'sans-serif');
+        css += 'html[lang="bn"]{--font-sans:' + bnStack.join(',') + ';}';
+      }
+
+      if (googleParts.length) {
+        var url = 'https://fonts.googleapis.com/css2?family=' +
+                  googleParts.join('&family=') + '&display=swap';
+        var link = document.getElementById('cfgFonts');
+        if (!link) {
+          link = document.createElement('link');
+          link.id = 'cfgFonts';
+          link.rel = 'stylesheet';
+          document.head.appendChild(link);
+        }
+        if (link.getAttribute('href') !== url) link.setAttribute('href', url);
+      }
+
+      var old = document.getElementById('fontVars');
+      if (old && old.remove) old.remove();
+      var st = document.createElement('style');
+      st.id = 'fontVars';
+      st.textContent = css;
+      document.head.appendChild(st);
+    }
+
+    function applyTheme(theme) {
+      if (!theme) return;
+      var css = '';
+      var p = activePreset(theme);
+
+      if (p) {
+        var d = declFor(p.dark), l = declFor(p.light);
+        if (d) css += ':root{' + d + '}';
+        if (l) css += 'html[data-theme="light"]{' + l + '}';
+      } else {
+        css = ':root{' +
+          (has(theme.accent) ? '--accent:' + theme.accent + ';' : '') +
+          (has(theme.accent2) ? '--accent-2:' + theme.accent2 + ';' : '') + '}';
+      }
+
+      if (!css) return;
+      var old = document.getElementById('themeVars');
+      if (old && old.remove) old.remove();
+      var st = document.createElement('style');
+      st.id = 'themeVars';
+      st.textContent = css;
+      document.head.appendChild(st);
+    }
+
+    function setMeta(kind, key, val) {
+      if (!has(val)) return;
+      var el = document.querySelector('meta[' + kind + '="' + key + '"]');
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(kind, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', val);
+    }
+
+    /* ============================================================
+       Behaviour (runs after render)
+       ============================================================ */
+    function onScroll() {
+      var nav = document.getElementById('nav');
+      var toTop = document.getElementById('toTop');
+      if (nav) nav.classList.toggle('stuck', window.scrollY > 8);
+      if (toTop) toTop.classList.toggle('show', window.scrollY > 400);
+
+      var pos = window.scrollY + 140, cur = -1;
+      navSectionEls.forEach(function (s, i) { if (s && pos >= s.offsetTop) cur = i; });
+      navLinkEls.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+    }
+
+    function wire(c) {
+      var root = document.documentElement;
+
+      /* theme */
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var def = (c.theme && c.theme.defaultMode) || 'dark';
+      setTheme(saved || def);
+
+      function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        try { localStorage.setItem('theme', t); } catch (e) {}
+        var b = document.getElementById('themeBtn');
+        if (b) b.innerHTML = t === 'light' ? icon('sun') : icon('moon');
+      }
+
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      });
+
+      /* mobile menu */
+      var navLinks = document.getElementById('navLinks');
+      document.getElementById('menuBtn').addEventListener('click', function () {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') navLinks.classList.remove('open');
+      });
+
+      /* language switch */
+      [].forEach.call(document.querySelectorAll('.lang-switch button'), function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+      });
+
+      /* sticky nav + back to top + scroll spy */
+      var toTop = document.getElementById('toTop');
+      toTop.hidden = false;
+
+      navLinkEls = [].slice.call(navLinks.querySelectorAll('a'));
+      navSectionEls = navLinkEls.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+
+      if (!winWired) {
+        winWired = true;
+        window.addEventListener('scroll', onScroll, { passive: true });
+        toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      }
+
+      /* typed roles — a new generation cancels the previous loop */
+      var roles = (c.profile.roles || []).filter(has).map(T);
+      var el = document.getElementById('typed');
+      var gen = ++typedGen;
+      if (el && roles.length) {
+        if (roles.length === 1) {
+          el.textContent = roles[0];
+        } else {
+          var ri = 0, ci = 0, del = false;
+          (function tick() {
+            if (gen !== typedGen) return;
+            var w = roles[ri];
+            el.textContent = w.slice(0, ci);
+            var d = del ? 45 : 85;
+            if (!del && ci === w.length) { del = true; d = 1800; }
+            else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; d = 320; }
+            else { ci += del ? -1 : 1; }
+            setTimeout(tick, d);
+          })();
+        }
+      }
+
+      /* a stat pointing at a section that isn't on the page
+         shouldn't look clickable — downgrade it */
+      [].forEach.call(document.querySelectorAll('.stat-link'), function (a) {
+        var t = a.getAttribute('href') || '';
+        if (t.charAt(0) !== '#') return;                 // external link, leave it
+        if (document.querySelector(t)) return;           // target exists, fine
+        a.classList.remove('stat-link');
+        a.removeAttribute('href');
+        var go = a.querySelector('.stat-go');
+        if (go) go.remove();
+      });
+
+      /* reveal */
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        [].forEach.call(document.querySelectorAll('.reveal'), function (n, i) {
+          n.style.transitionDelay = (Math.min(i, 4) * 60) + 'ms';
+          io.observe(n);
+        });
+      } else {
+        [].forEach.call(document.querySelectorAll('.reveal'), function (n) { n.classList.add('in'); });
+      }
+
+      /* contact form fallback */
+      var form = document.getElementById('contactForm');
+      if (form && !form.getAttribute('action')) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var to = form.getAttribute('data-mail') || '';
+          var s = encodeURIComponent(document.getElementById('subject').value || 'Message from your portfolio');
+          var b = encodeURIComponent(
+            'Name: ' + document.getElementById('name').value +
+            '\nEmail: ' + document.getElementById('email').value +
+            '\n\n' + document.getElementById('message').value
+          );
+          window.location.href = 'mailto:' + to + '?subject=' + s + '&body=' + b;
+        });
+      }
+
+      onScroll();
+
+      /* deep link — only on the very first render, not on a language switch */
+      if (firstBuild) {
+        firstBuild = false;
+        if (window.location.hash) {
+          var t = document.querySelector(window.location.hash);
+          if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth' }); }, 60);
+        }
+      }
+    }
+
+    /* ============================================================
+       Boot
+       ============================================================ */
+    fetch('assets/config.json?v=' + Date.now())
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (c) { initLang(c); build(c); })
+      .catch(function (err) {
+        document.getElementById('app').innerHTML =
+          '<div id="boot"><div>' +
+            '<strong style="color:var(--text);font-size:17px">Could not load site content</strong><br><br>' +
+            esc(err.message) + '<br><br>' +
+            'Make sure <code>assets/config.json</code> exists and is valid JSON.<br>' +
+            'If you opened this file directly from disk, run a local server instead ' +
+            '(<code>python -m http.server</code>) — browsers block <code>fetch</code> on <code>file://</code>.' +
+          '</div></div>';
+      });
+  })();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Site Config — Admin</title>
+  <link rel="icon" href="assets/img/araf-favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0a1216;
+      --panel: #0f1a20;
+      --panel-2: #132229;
+      --line: rgba(255, 255, 255, .10);
+      --line-2: rgba(255, 255, 255, .06);
+      --text: #e6f1ef;
+      --muted: #8fa4a2;
+      --accent: #2dd4bf;
+      --accent-2: #34d399;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --ok: #34d399;
+      --r: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    a { color: var(--accent); }
+
+    /* ---------- Login ---------- */
+    #login {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(600px 400px at 50% 0%, rgba(45, 212, 191, .10), transparent 65%),
+        var(--bg);
+    }
+    .login-card {
+      width: 100%; max-width: 380px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: 0 30px 70px -30px #000;
+    }
+    .login-card .logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center;
+      color: #05201c; font-weight: 800; font-size: 17px;
+      margin-bottom: 20px;
+    }
+    .login-card h1 { font-size: 21px; margin: 0 0 6px; letter-spacing: -.02em; }
+    .login-card .sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+
+    /* ---------- Shell ---------- */
+    #app { display: none; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(10, 18, 22, .88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 22px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .topbar .title { font-weight: 700; letter-spacing: -.02em; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+    .topbar .title .logo {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: #05201c; font-weight: 800; font-size: 12px;
+    }
+
+    .layout { display: grid; grid-template-columns: 210px 1fr; gap: 0; align-items: start; }
+
+    .side {
+      position: sticky; top: 58px;
+      padding: 20px 12px;
+      border-right: 1px solid var(--line);
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+    }
+    .side button {
+      display: block; width: 100%; text-align: left;
+      padding: 9px 12px; margin-bottom: 3px;
+      border: 0; border-radius: 9px;
+      background: transparent; color: var(--muted);
+      cursor: pointer; font-size: 14px; font-weight: 500;
+      transition: background .15s, color .15s;
+    }
+    .side button:hover { background: var(--panel-2); color: var(--text); }
+    .side button.active { background: rgba(45, 212, 191, .13); color: var(--accent); font-weight: 600; }
+
+    .main { padding: 26px 30px 90px; max-width: 900px; }
+
+    .pane { display: none; }
+    .pane.on { display: block; }
+
+    h2.pane-title { font-size: 20px; margin: 0 0 4px; letter-spacing: -.02em; }
+    p.pane-sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+
+    /* ---------- Fields ---------- */
+    .field { margin-bottom: 16px; }
+    .field > label {
+      display: block; font-size: 12.5px; font-weight: 600;
+      color: var(--muted); margin-bottom: 6px;
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    .field .hint { font-size: 12.5px; color: var(--muted); margin-top: 5px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+    input[type=text], input[type=password], input[type=date], textarea, select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 14.5px;
+      transition: border-color .15s, background .15s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--accent); background: var(--panel-2);
+    }
+    textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+    input[type=color] {
+      width: 52px; height: 40px; padding: 3px;
+      border: 1px solid var(--line); border-radius: 10px;
+      background: var(--panel); cursor: pointer;
+    }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .inline { display: flex; gap: 10px; align-items: center; }
+
+    .switch { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; font-size: 14px; }
+    .switch input { display: none; }
+    .switch .track {
+      width: 40px; height: 23px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--line);
+      position: relative; transition: background .18s, border-color .18s; flex: none;
+    }
+    .switch .track::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: var(--muted); transition: transform .18s, background .18s;
+    }
+    .switch input:checked + .track { background: rgba(45, 212, 191, .25); border-color: var(--accent); }
+    .switch input:checked + .track::after { transform: translateX(17px); background: var(--accent); }
+
+    /* ---------- Repeatable blocks ---------- */
+    .block {
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--panel);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .block-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--line-2);
+      cursor: pointer;
+    }
+    .block-head .name { font-weight: 600; font-size: 14.5px; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .block-head .idx {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      color: var(--accent); background: rgba(45, 212, 191, .12);
+      padding: 1px 7px; border-radius: 999px; flex: none;
+    }
+    .block-body { padding: 16px 14px; display: none; }
+    .block.open .block-body { display: block; }
+    .block.open .chev { transform: rotate(90deg); }
+    .chev { transition: transform .18s; color: var(--muted); flex: none; }
+
+    .mini {
+      border: 0; background: transparent; color: var(--muted);
+      cursor: pointer; padding: 4px 7px; border-radius: 7px;
+      font-size: 12.5px; line-height: 1; flex: none;
+      transition: background .15s, color .15s;
+    }
+    .mini:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
+    .mini.del:hover { background: rgba(248, 113, 113, .15); color: var(--danger); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-2); color: var(--text);
+      cursor: pointer; font-size: 14px; font-weight: 600;
+      transition: transform .15s, background .15s, border-color .15s, opacity .15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05201c; border-color: transparent;
+    }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+    .btn-add {
+      width: 100%; justify-content: center;
+      border-style: dashed; color: var(--muted); background: transparent;
+    }
+    .btn-add:hover { color: var(--accent); }
+
+    /* ---------- Misc ---------- */
+    .note {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--warn);
+      background: rgba(251, 191, 36, .06);
+      border-radius: 10px; padding: 12px 15px;
+      font-size: 13.5px; color: var(--muted); margin-bottom: 22px;
+    }
+    .note.info { border-left-color: var(--accent); background: rgba(45, 212, 191, .06); }
+    .note strong { color: var(--text); }
+
+    #toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px);
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 11px; padding: 11px 18px; font-size: 14px; font-weight: 500;
+      opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+      z-index: 100; box-shadow: 0 20px 40px -20px #000; max-width: 90vw;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast.ok { border-color: var(--ok); color: var(--ok); }
+    #toast.err { border-color: var(--danger); color: var(--danger); }
+
+    pre#jsonOut {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      overflow: auto; max-height: 65vh; margin: 0;
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    .kv-row { display: grid; grid-template-columns: 190px 1fr auto; gap: 10px; margin-bottom: 9px; align-items: start; }
+    .item-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 9px; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 170px auto;
+      gap: 10px; margin-bottom: 9px; align-items: center;
+    }
+    .stat-head {
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .05em; margin-bottom: 7px;
+    }
+    .stat-head span { padding-left: 2px; }
+
+    .font-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 110px auto;
+      gap: 9px; margin-bottom: 8px; align-items: center;
+    }
+    .font-head {
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+
+    /* ---------- Language switch ---------- */
+    .lang-switch {
+      display: inline-flex; align-items: center;
+      padding: 3px; gap: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      flex: none;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1;
+      padding: 6px 11px; border-radius: 7px; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button.on { background: rgba(45, 212, 191, .14); color: var(--accent); }
+
+    .lang-tag {
+      display: inline-block; margin-left: 7px;
+      font-size: 10px; font-weight: 700; letter-spacing: .05em;
+      padding: 1px 6px; border-radius: 999px;
+      background: rgba(45, 212, 191, .13); color: var(--accent);
+      vertical-align: 1px;
+    }
+
+    .lang-banner {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: rgba(45, 212, 191, .06);
+      border-radius: 10px; padding: 11px 15px;
+      font-size: 13.5px; color: var(--muted); margin-bottom: 22px;
+    }
+    .lang-banner strong { color: var(--accent); }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .5; font-style: italic; }
+
+    /* ---------- Theme presets ---------- */
+    .preset {
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--panel);
+      margin-bottom: 11px;
+      overflow: hidden;
+      transition: border-color .18s, background .18s;
+    }
+    .preset.active { border-color: var(--accent); background: rgba(45, 212, 191, .05); }
+
+    .preset-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+
+    .radio {
+      width: 20px; height: 20px; flex: none;
+      border-radius: 50%; cursor: pointer;
+      border: 2px solid var(--line);
+      background: transparent;
+      position: relative;
+      transition: border-color .18s;
+      padding: 0;
+    }
+    .radio:hover { border-color: var(--accent); }
+    .radio.on { border-color: var(--accent); }
+    .radio.on::after {
+      content: ''; position: absolute; inset: 3px;
+      border-radius: 50%; background: var(--accent);
+    }
+
+    .ramp {
+      width: 62px; height: 26px; border-radius: 8px; flex: none;
+      border: 1px solid var(--line);
+    }
+
+    .preset-name {
+      flex: 1; min-width: 0;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      font-weight: 600; padding: 6px 9px !important;
+    }
+    .preset-name:hover { border-color: var(--line) !important; }
+    .preset-name:focus { border-color: var(--accent) !important; background: var(--panel-2) !important; }
+
+    .live {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      text-transform: uppercase; letter-spacing: .07em;
+      color: var(--accent); background: rgba(45, 212, 191, .13);
+      padding: 3px 9px; border-radius: 999px; flex: none;
+    }
+
+    .preset-adv { display: none; padding: 4px 14px 16px; border-top: 1px solid var(--line-2); }
+    .preset.open .preset-adv { display: block; }
+
+    .mode-block { margin-top: 14px; }
+    .mode-label {
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .07em; margin-bottom: 9px;
+    }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 9px; }
+    .swatch-edit {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 9px; padding: 6px 9px;
+    }
+    .swatch-edit input[type=color] { width: 30px; height: 26px; flex: none; border-radius: 6px; }
+    .swatch-edit span { font-size: 12px; color: var(--muted); flex: 1; min-width: 0; }
+    .swatch-edit .hex {
+      width: 78px; flex: none; padding: 4px 7px !important;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px !important;
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .side {
+        position: static; height: auto; border-right: 0;
+        border-bottom: 1px solid var(--line);
+        display: flex; gap: 6px; overflow-x: auto; padding: 12px;
+      }
+      .side button { width: auto; white-space: nowrap; }
+      .main { padding: 20px 16px 80px; }
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+      .kv-row { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr auto; }
+      .font-row { grid-template-columns: 1fr auto; }
+      .font-head { display: none; }
+      .stat-head { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <div id="login">
+    <form class="login-card" id="loginForm">
+      <div class="logo">AH</div>
+      <h1>Site configuration</h1>
+      <p class="sub">Sign in to edit your portfolio content.</p>
+
+      <div class="field">
+        <label for="u">Username</label>
+        <input type="text" id="u" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="p">Password</label>
+        <input type="password" id="p" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign in</button>
+      <p class="hint" id="loginErr" style="color:var(--danger);font-size:13px;margin:12px 0 0;display:none"></p>
+      <p class="hint" style="color:var(--muted);font-size:12px;margin:18px 0 0;line-height:1.5">
+        This gate is convenience, not security — everything here is public content anyway.
+      </p>
+    </form>
+  </div>
+
+  <!-- ================= APP ================= -->
+  <div id="app">
+    <div class="topbar">
+      <div class="title"><span class="logo">AH</span> Site configuration</div>
+      <div class="lang-switch" id="langSwitch" title="Which language you are editing"></div>
+      <button class="btn btn-sm" id="reloadBtn">Reload</button>
+      <button class="btn btn-sm" id="downloadBtn">Download</button>
+      <button class="btn btn-sm btn-primary" id="fileBtn">Save to file</button>
+      <button class="btn btn-sm" id="saveBtn">Save to GitHub</button>
+      <button class="btn btn-sm" id="logoutBtn">Sign out</button>
+    </div>
+
+    <div class="layout">
+      <nav class="side" id="side"></nav>
+      <div class="main" id="main"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var CONFIG_PATH = 'assets/config.json';
+    var cfg = null;
+    var current = 'profile';
+    var dirty = false;
+
+    function markDirty() {
+      if (dirty) return;
+      dirty = true;
+      paintDirty();
+    }
+    function markClean() {
+      dirty = false;
+      paintDirty();
+    }
+    function paintDirty() {
+      var f = document.getElementById('fileBtn');
+      if (f) f.textContent = 'Save to file' + (dirty ? ' *' : '');
+      var g = document.getElementById('saveBtn');
+      if (g) g.textContent = 'Save to GitHub' + (dirty ? ' *' : '');
+    }
+
+    var PANES = [
+      ['profile',   'Profile & hero'],
+      ['social',    'Social links'],
+      ['stats',     'Stats'],
+      ['about',     'About'],
+      ['skills',    'Skills'],
+      ['experience','Experience'],
+      ['education', 'Education'],
+      ['research',  'Research'],
+      ['proProj',   'Professional projects'],
+      ['perProj',   'Personal projects'],
+      ['contact',   'Contact'],
+      ['nav',       'Navigation'],
+      ['theme',     'Theme & meta'],
+      ['fonts',     'Fonts'],
+      ['publish',   'Publish'],
+      ['json',      'Raw JSON']
+    ];
+
+    var ICON_NAMES = ['github','linkedin','twitter','facebook','instagram','mail','phone','pin','globe',
+                      'code','layers','database','cloud','pen','monitor','cpu','briefcase','award'];
+
+    var SWATCH_LABELS = {
+      accent:   'Accent',
+      accent2:  'Gradient end',
+      onAccent: 'Text on accent',
+      bg:       'Background',
+      bgSoft:   'Panel',
+      text:     'Body text',
+      muted:    'Muted text'
+    };
+
+    /* ============================================================
+       Utilities
+       ============================================================ */
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    var toastTimer;
+    function toast(msg, kind) {
+      var t = $('toast');
+      t.textContent = msg;
+      t.className = 'show ' + (kind || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.className = ''; }, kind === 'err' ? 6000 : 2800);
+    }
+
+    // get/set nested value by dotted path, e.g. "profile.name" or "social.0.url"
+    function get(path) {
+      return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, cfg);
+    }
+    function set(path, val) {
+      var ks = path.split('.'), last = ks.pop();
+      var o = cfg;
+      for (var i = 0; i < ks.length; i++) {
+        var k = ks[i], next = (i + 1 < ks.length) ? ks[i + 1] : last;
+        if (o[k] == null) o[k] = /^\d+$/.test(next) ? [] : {};
+        // a plain string becomes a language object the moment a translation is typed
+        else if (typeof o[k] === 'string') o[k] = { en: o[k] };
+        o = o[k];
+      }
+      o[last] = val;
+    }
+
+    /* ------------------------------------------------------------
+       Bilingual fields
+
+       A content value is either "text" (same everywhere) or
+       { en: "…", bn: "…" }. ip() gives the path the input should
+       write to for the language currently being edited, iv() gives
+       the value it should show.
+       ------------------------------------------------------------ */
+    var editLang = 'en';
+
+    function isPair(v) { return v && typeof v === 'object' && !Array.isArray(v); }
+
+    // readable label for a value that may be a language object
+    function dsp(v) {
+      if (isPair(v)) return v[editLang] || v.en || '';
+      return v == null ? '' : String(v);
+    }
+
+    function ip(path) {
+      if (editLang === 'en') return isPair(get(path)) ? path + '.en' : path;
+      return path + '.' + editLang;
+    }
+
+    function iv(path) {
+      var v = get(path);
+      if (isPair(v)) return v[editLang] || '';
+      return editLang === 'en' ? (v == null ? '' : v) : '';
+    }
+
+    // English original, shown as a placeholder while translating
+    function ienPlaceholder(path) {
+      if (editLang === 'en') return '';
+      var v = get(path);
+      var en = isPair(v) ? (v.en || '') : (typeof v === 'string' ? v : '');
+      return en ? en.replace(/<[^>]+>/g, '').slice(0, 90) : '';
+    }
+
+    function langMeta() {
+      var list = (cfg.i18n && cfg.i18n.languages) || [{ code: 'en', label: 'EN' }];
+      return list;
+    }
+
+    /* ============================================================
+       Field builders — every input carries data-path
+       ============================================================ */
+    // plain (never translated): URLs, dates, file paths, credentials
+    function ptext(path, label, hint, ph) {
+      return '<div class="field"><label>' + esc(label) + '</label>' +
+        '<input type="text" data-path="' + esc(path) + '" value="' + esc(get(path) || '') + '"' +
+        (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>' +
+        (hint ? '<div class="hint">' + hint + '</div>' : '') + '</div>';
+    }
+
+    // translatable
+    function text(path, label, hint, ph) {
+      var holder = ienPlaceholder(path) || ph || '';
+      return '<div class="field"><label>' + esc(label) + langTag() + '</label>' +
+        '<input type="text" data-path="' + esc(ip(path)) + '" value="' + esc(iv(path)) + '"' +
+        (holder ? ' placeholder="' + esc(holder) + '"' : '') + '>' +
+        (hint ? '<div class="hint">' + hint + '</div>' : '') + '</div>';
+    }
+
+    function area(path, label, hint, rows) {
+      var holder = ienPlaceholder(path);
+      return '<div class="field"><label>' + esc(label) + langTag() + '</label>' +
+        '<textarea data-path="' + esc(ip(path)) + '" rows="' + (rows || 3) + '"' +
+        (holder ? ' placeholder="' + esc(holder) + '"' : '') + '>' + esc(iv(path)) + '</textarea>' +
+        (hint ? '<div class="hint">' + hint + '</div>' : '') + '</div>';
+    }
+
+    function langTag() {
+      if (editLang === 'en') return '';
+      var m = langMeta().filter(function (l) { return l.code === editLang; })[0];
+      return '<span class="lang-tag">' + esc(m ? m.label : editLang) + '</span>';
+    }
+
+    function toggle(path, label) {
+      var v = get(path);
+      return '<div class="field"><label class="switch">' +
+        '<input type="checkbox" data-path="' + esc(path) + '" data-type="bool"' + (v !== false ? ' checked' : '') + '>' +
+        '<span class="track"></span><span>' + esc(label) + '</span></label></div>';
+    }
+
+    function color(path, label) {
+      var v = get(path) || '#2dd4bf';
+      return '<div class="field"><label>' + esc(label) + '</label>' +
+        '<div class="inline">' +
+        '<input type="color" data-path="' + esc(path) + '" data-sync="' + esc(path) + '" value="' + esc(v) + '">' +
+        '<input type="text" data-path="' + esc(path) + '" data-sync="' + esc(path) + '" value="' + esc(v) + '">' +
+        '</div></div>';
+    }
+
+    function select(path, label, opts) {
+      var v = get(path) || '';
+      return '<div class="field"><label>' + esc(label) + '</label>' +
+        '<select data-path="' + esc(path) + '">' +
+        opts.map(function (o) {
+          return '<option value="' + esc(o) + '"' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>';
+        }).join('') + '</select></div>';
+    }
+
+    // simple string array editor (translatable)
+    function strList(path, label, ph) {
+      var arr = get(path) || [];
+      var rows = arr.map(function (v, i) {
+        var pth = path + '.' + i;
+        var holder = ienPlaceholder(pth) || ph || '';
+        return '<div class="item-row">' +
+          '<input type="text" data-path="' + esc(ip(pth)) + '" value="' + esc(iv(pth)) + '"' +
+          (holder ? ' placeholder="' + esc(holder) + '"' : '') + '>' +
+          '<button class="mini del" data-act="rm" data-arr="' + esc(path) + '" data-i="' + i + '" title="Remove">✕</button>' +
+        '</div>';
+      }).join('');
+      return '<div class="field"><label>' + esc(label) + langTag() + '</label>' + rows +
+        '<button class="btn btn-sm btn-add" data-act="add" data-arr="' + esc(path) + '" data-kind="string">+ Add</button></div>';
+    }
+
+    // paragraph (textarea) array editor (translatable)
+    function paraList(path, label, hint) {
+      var arr = get(path) || [];
+      var rows = arr.map(function (v, i) {
+        var pth = path + '.' + i;
+        var holder = ienPlaceholder(pth);
+        return '<div class="item-row">' +
+          '<textarea data-path="' + esc(ip(pth)) + '" rows="3"' +
+          (holder ? ' placeholder="' + esc(holder) + '"' : '') + '>' + esc(iv(pth)) + '</textarea>' +
+          '<button class="mini del" data-act="rm" data-arr="' + esc(path) + '" data-i="' + i + '" title="Remove">✕</button>' +
+        '</div>';
+      }).join('');
+      return '<div class="field"><label>' + esc(label) + langTag() + '</label>' + rows +
+        (hint ? '<div class="hint">' + hint + '</div>' : '') +
+        '<button class="btn btn-sm btn-add" data-act="add" data-arr="' + esc(path) + '" data-kind="string">+ Add paragraph</button></div>';
+    }
+
+    // label/value pair array editor (both translatable)
+    function kvList(path, label, l1, l2) {
+      var arr = get(path) || [];
+      var rows = arr.map(function (o, i) {
+        var lp = path + '.' + i + '.label', vp = path + '.' + i + '.value';
+        return '<div class="kv-row">' +
+          '<input type="text" data-path="' + esc(ip(lp)) + '" value="' + esc(iv(lp)) + '" placeholder="' + esc(ienPlaceholder(lp) || l1) + '">' +
+          '<textarea data-path="' + esc(ip(vp)) + '" rows="2" placeholder="' + esc(ienPlaceholder(vp) || l2) + '">' + esc(iv(vp)) + '</textarea>' +
+          '<button class="mini del" data-act="rm" data-arr="' + esc(path) + '" data-i="' + i + '" title="Remove">✕</button>' +
+        '</div>';
+      }).join('');
+      return '<div class="field"><label>' + esc(label) + langTag() + '</label>' + rows +
+        '<button class="btn btn-sm btn-add" data-act="add" data-arr="' + esc(path) + '" data-kind="kv">+ Add</button></div>';
+    }
+
+    // link array editor — the label translates, the URL does not
+    function linkList(path, label) {
+      var arr = get(path) || [];
+      var rows = arr.map(function (o, i) {
+        var tp = path + '.' + i + '.text';
+        return '<div class="kv-row">' +
+          '<input type="text" data-path="' + esc(ip(tp)) + '" value="' + esc(iv(tp)) + '" placeholder="' + esc(ienPlaceholder(tp) || 'Link text') + '">' +
+          '<input type="text" data-path="' + esc(path + '.' + i + '.url') + '" value="' + esc(o.url || '') + '" placeholder="https://…"' +
+            (editLang === 'en' ? '' : ' disabled title="Same in every language"') + '>' +
+          '<button class="mini del" data-act="rm" data-arr="' + esc(path) + '" data-i="' + i + '" title="Remove">✕</button>' +
+        '</div>';
+      }).join('');
+      return '<div class="field"><label>' + esc(label) + langTag() + '</label>' + rows +
+        '<button class="btn btn-sm btn-add" data-act="add" data-arr="' + esc(path) + '" data-kind="link">+ Add link</button></div>';
+    }
+
+    // collapsible repeatable block wrapper
+    function block(path, i, name, inner, arrPath, count) {
+      return '<div class="block" data-block>' +
+        '<div class="block-head" data-toggle>' +
+          '<span class="chev">▶</span>' +
+          '<span class="idx">' + (i + 1) + '</span>' +
+          '<span class="name">' + esc(name || 'Untitled') + '</span>' +
+          '<button class="mini" data-act="up" data-arr="' + esc(arrPath) + '" data-i="' + i + '" title="Move up"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+          '<button class="mini" data-act="down" data-arr="' + esc(arrPath) + '" data-i="' + i + '" title="Move down"' + (i === count - 1 ? ' disabled' : '') + '>▼</button>' +
+          '<button class="mini del" data-act="rm" data-arr="' + esc(arrPath) + '" data-i="' + i + '" title="Delete">✕</button>' +
+        '</div>' +
+        '<div class="block-body">' + inner + '</div>' +
+      '</div>';
+    }
+
+    function sectionHeader(base) {
+      return toggle(base + '.enabled', 'Show this section') +
+        '<div class="grid2">' + text(base + '.kicker', 'Kicker') + text(base + '.heading', 'Heading') + '</div>' +
+        area(base + '.tagline', 'Tagline', null, 2);
+    }
+
+    /* ============================================================
+       Panes
+       ============================================================ */
+    var RENDER = {
+
+      profile: function () {
+        return '<h2 class="pane-title">Profile &amp; hero</h2>' +
+          '<p class="pane-sub">The top of your page — name, photo, roles and call-to-action buttons.</p>' +
+          '<div class="grid2">' +
+            text('profile.name', 'Full name') +
+            text('profile.brandName', 'Nav brand name') +
+          '</div>' +
+          '<div class="grid3">' +
+            text('profile.greeting', 'Greeting', null, "Hi, I'm") +
+            ptext('profile.initials', 'Logo initials', null, 'AH') +
+            ptext('careerStart', 'Career start date', 'YYYY-MM-DD — drives the "years experience" stat', '2021-07-01') +
+          '</div>' +
+          ptext('profile.image', 'Profile image path', 'Put the file in <code>assets/img/</code> and reference it here.') +
+          toggle('profile.showAvailability', 'Show the availability pill') +
+          text('profile.availabilityText', 'Availability text') +
+          area('profile.lede', 'Intro paragraph', 'Shown under your name. Basic HTML allowed.', 3) +
+          strList('profile.roles', 'Rotating job titles', 'e.g. Backend Developer') +
+          '<div class="grid2">' +
+            text('profile.primaryCta.label', 'Primary button label') +
+            ptext('profile.primaryCta.href', 'Primary button link') +
+          '</div>' +
+          '<div class="grid2">' +
+            text('profile.secondaryCta.label', 'Secondary button label') +
+            ptext('profile.secondaryCta.href', 'Secondary button link') +
+          '</div>';
+      },
+
+      social: function () {
+        var arr = cfg.social || [];
+        var blocks = arr.map(function (s, i) {
+          return block('social', i, dsp(s.label) || s.icon,
+            select('social.' + i + '.icon', 'Icon', ICON_NAMES) +
+            '<div class="grid2">' +
+              text('social.' + i + '.label', 'Label') +
+              ptext('social.' + i + '.url', 'URL', 'Leave blank to hide this link.') +
+            '</div>', 'social', arr.length);
+        }).join('');
+
+        return '<h2 class="pane-title">Social links</h2>' +
+          '<p class="pane-sub">Icon buttons under the hero text. Blank URLs are hidden automatically.</p>' +
+          blocks +
+          '<button class="btn btn-sm btn-add" data-act="add" data-arr="social" data-kind="social">+ Add social link</button>';
+      },
+
+      stats: function () {
+        var arr = cfg.stats || [];
+        var targets = ['', '#about', '#skills', '#experience', '#research', '#projects', '#contact'];
+
+        var rows = arr.map(function (s, i) {
+          var linkSel = '<select data-path="stats.' + i + '.href">' +
+            targets.map(function (t) {
+              return '<option value="' + esc(t) + '"' + (t === (s.href || '') ? ' selected' : '') + '>' +
+                     (t ? esc(t) : '— not clickable —') + '</option>';
+            }).join('') + '</select>';
+
+          return '<div class="stat-row">' +
+            '<input type="text" data-path="stats.' + i + '.value" value="' + esc(s.value || '') + '" placeholder="Value"' +
+              (s.auto ? ' disabled title="Calculated automatically"' : '') + '>' +
+            '<input type="text" data-path="' + esc(ip('stats.' + i + '.label')) + '" value="' + esc(iv('stats.' + i + '.label')) + '" placeholder="' + esc(ienPlaceholder('stats.' + i + '.label') || 'Label') + '">' +
+            linkSel +
+            '<button class="mini del" data-act="rm" data-arr="stats" data-i="' + i + '">✕</button>' +
+          '</div>' +
+          (s.auto ? '<div class="hint" style="margin:-5px 0 12px">Value auto-calculated from your career start date.</div>' : '');
+        }).join('');
+
+        return '<h2 class="pane-title">Stats</h2>' +
+          '<p class="pane-sub">The number strip below the hero.</p>' +
+          '<div class="note info">Give a stat a target section and it becomes clickable — visitors jump straight there. Pick <em>not clickable</em> to leave it as plain text.</div>' +
+          '<div class="stat-row stat-head"><span>Value</span><span>Label</span><span>Jumps to</span><span></span></div>' +
+          rows +
+          '<button class="btn btn-sm btn-add" data-act="add" data-arr="stats" data-kind="stat">+ Add stat</button>';
+      },
+
+      about: function () {
+        return '<h2 class="pane-title">About</h2>' +
+          '<p class="pane-sub">Your bio paragraphs and the quick-facts card.</p>' +
+          sectionHeader('about') +
+          paraList('about.paragraphs', 'Bio paragraphs', 'Basic HTML like &lt;strong&gt; is allowed.') +
+          ptext('about.birthday', 'Date of birth', 'YYYY-MM-DD — used to auto-calculate your age.') +
+          kvList('about.facts', 'Quick facts', 'Label', 'Value');
+      },
+
+      skills: function () {
+        var arr = (cfg.skills && cfg.skills.groups) || [];
+        var blocks = arr.map(function (g, i) {
+          return block('skills.groups', i, dsp(g.title),
+            '<div class="grid2">' +
+              text('skills.groups.' + i + '.title', 'Group title') +
+              select('skills.groups.' + i + '.icon', 'Icon', ICON_NAMES) +
+            '</div>' +
+            strList('skills.groups.' + i + '.items', 'Skills', 'e.g. ASP.NET Core'),
+            'skills.groups', arr.length);
+        }).join('');
+
+        return '<h2 class="pane-title">Skills</h2>' +
+          '<p class="pane-sub">Grouped skill cards with tag chips.</p>' +
+          sectionHeader('skills') +
+          blocks +
+          '<button class="btn btn-sm btn-add" data-act="add" data-arr="skills.groups" data-kind="skillgroup">+ Add skill group</button>';
+      },
+
+      experience: function () { return timelinePane('experience.jobs', 'Experience', 'Your professional roles, newest first.', true); },
+      education:  function () { return timelinePane('experience.education', 'Education', 'Degrees and certifications, newest first.', false); },
+
+      research: function () {
+        var arr = (cfg.research && cfg.research.items) || [];
+        var blocks = arr.map(function (r, i) {
+          var b = 'research.items.' + i;
+          return block('research.items', i, dsp(r.title),
+            '<div class="grid2">' + text(b + '.badge', 'Badge') + text(b + '.linkText', 'Link text') + '</div>' +
+            text(b + '.title', 'Title') +
+            area(b + '.body', 'Description', 'Basic HTML allowed.', 4) +
+            area(b + '.meta', 'Footnote', 'e.g. supervisor, department. &lt;br&gt; allowed.', 2) +
+            ptext(b + '.linkUrl', 'Link URL'),
+            'research.items', arr.length);
+        }).join('');
+
+        return '<h2 class="pane-title">Research</h2>' +
+          '<p class="pane-sub">Thesis, papers and publications.</p>' +
+          sectionHeader('research') +
+          blocks +
+          '<button class="btn btn-sm btn-add" data-act="add" data-arr="research.items" data-kind="research">+ Add entry</button>';
+      },
+
+      proProj: function () { return projectPane('professionalProjects', 'Professional projects', 'Work you shipped for employers or clients.'); },
+      perProj: function () { return projectPane('personalProjects', 'Personal projects', 'Side projects and coursework.'); },
+
+      contact: function () {
+        var arr = (cfg.contact && cfg.contact.items) || [];
+        var blocks = arr.map(function (c, i) {
+          var b = 'contact.items.' + i;
+          return block('contact.items', i, dsp(c.label),
+            '<div class="grid2">' +
+              text(b + '.label', 'Label') +
+              select(b + '.icon', 'Icon', ICON_NAMES) +
+            '</div>' +
+            text(b + '.value', 'Displayed value') +
+            ptext(b + '.url', 'Link', 'Optional. Use <code>mailto:</code> or <code>tel:</code> where relevant.'),
+            'contact.items', arr.length);
+        }).join('');
+
+        return '<h2 class="pane-title">Contact</h2>' +
+          '<p class="pane-sub">Contact details and the message form.</p>' +
+          sectionHeader('contact') +
+          toggle('contact.showForm', 'Show the message form') +
+          ptext('contact.formEndpoint', 'Form endpoint URL',
+            'Optional. Paste a <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a> or ' +
+            '<a href="https://www.web3forms.com" target="_blank" rel="noopener">Web3Forms</a> URL here. ' +
+            'Leave blank and the form falls back to opening the visitor\'s email client.') +
+          '<div style="margin-top:22px"></div>' + blocks +
+          '<button class="btn btn-sm btn-add" data-act="add" data-arr="contact.items" data-kind="contact">+ Add contact item</button>';
+      },
+
+      nav: function () {
+        var arr = cfg.nav || [];
+        var rows = arr.map(function (n, i) {
+          return '<div class="kv-row">' +
+            '<input type="text" data-path="' + esc(ip('nav.' + i + '.label')) + '" value="' + esc(iv('nav.' + i + '.label')) + '" placeholder="' + esc(ienPlaceholder('nav.' + i + '.label') || 'Label') + '">' +
+            '<input type="text" data-path="nav.' + i + '.href" value="' + esc(n.href || '') + '" placeholder="#section">' +
+            '<span style="display:flex;gap:2px">' +
+              '<button class="mini" data-act="up" data-arr="nav" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+              '<button class="mini" data-act="down" data-arr="nav" data-i="' + i + '"' + (i === arr.length - 1 ? ' disabled' : '') + '>▼</button>' +
+              '<button class="mini del" data-act="rm" data-arr="nav" data-i="' + i + '">✕</button>' +
+            '</span>' +
+          '</div>';
+        }).join('');
+
+        return '<h2 class="pane-title">Navigation</h2>' +
+          '<p class="pane-sub">Top nav links. The <code>href</code> must match a section id, e.g. <code>#skills</code>.</p>' +
+          '<div class="note info">Valid targets: <code>#about</code>, <code>#skills</code>, <code>#experience</code>, ' +
+          '<code>#research</code>, <code>#projects</code>, <code>#contact</code></div>' +
+          rows +
+          '<button class="btn btn-sm btn-add" data-act="add" data-arr="nav" data-kind="nav">+ Add nav link</button>';
+      },
+
+      theme: function () {
+        var list = (cfg.theme && cfg.theme.presets) || [];
+        var activeIdx = -1;
+        list.forEach(function (p, i) { if (p.active && activeIdx === -1) activeIdx = i; });
+        if (activeIdx === -1 && list.length) activeIdx = 0;
+
+        var cards = list.map(function (p, i) {
+          var d = p.dark || {}, l = p.light || {};
+          var on = i === activeIdx;
+
+          var pickers = function (mode, o) {
+            var base = 'theme.presets.' + i + '.' + mode;
+            return '<div class="mode-block"><div class="mode-label">' + esc(mode) + ' mode</div><div class="swatch-grid">' +
+              Object.keys(SWATCH_LABELS).map(function (k) {
+                return '<label class="swatch-edit">' +
+                  '<input type="color" data-path="' + base + '.' + k + '" data-sync="' + base + '.' + k + '" value="' + esc(o[k] || '#000000') + '">' +
+                  '<span>' + esc(SWATCH_LABELS[k]) + '</span>' +
+                  '<input type="text" class="hex" data-path="' + base + '.' + k + '" data-sync="' + base + '.' + k + '" value="' + esc(o[k] || '') + '">' +
+                '</label>';
+              }).join('') + '</div></div>';
+          };
+
+          return '<div class="preset' + (on ? ' active' : '') + '">' +
+            '<div class="preset-head">' +
+              '<button class="radio' + (on ? ' on' : '') + '" data-act="preset" data-arr="theme.presets" data-i="' + i + '" title="Use this theme"></button>' +
+              '<span class="ramp" style="background:linear-gradient(120deg,' + esc(d.accent || '#888') + ',' + esc(d.accent2 || '#888') + ')"></span>' +
+              '<input type="text" class="preset-name" data-path="theme.presets.' + i + '.name" value="' + esc(dsp(p.name)) + '">' +
+              (on ? '<span class="live">in use</span>' : '') +
+              '<button class="mini" data-toggle-adv title="Edit colours">⚙</button>' +
+              '<button class="mini del" data-act="rm" data-arr="theme.presets" data-i="' + i + '" title="Delete theme">✕</button>' +
+            '</div>' +
+            '<div class="preset-adv">' + pickers('dark', d) + pickers('light', l) + '</div>' +
+          '</div>';
+        }).join('');
+
+        return '<h2 class="pane-title">Theme &amp; meta</h2>' +
+          '<p class="pane-sub">Pick the colour scheme your site uses.</p>' +
+          '<div class="note info">Only one theme can be active. Click a circle to switch — the change goes live as soon as you publish. Hit ⚙ to fine-tune any colour.</div>' +
+          cards +
+          '<button class="btn btn-sm btn-add" data-act="add" data-arr="theme.presets" data-kind="preset">+ Add custom theme</button>' +
+          '<div style="margin-top:24px"></div>' +
+          select('theme.defaultMode', 'Default mode for new visitors', ['dark', 'light']) +
+          '<div style="margin-top:28px"></div>' +
+          text('meta.title', 'Page title') +
+          area('meta.description', 'Meta description', 'Aim for 150–160 characters.', 3) +
+          area('meta.keywords', 'Meta keywords', 'Comma separated.', 2) +
+          '<div style="margin-top:28px"></div>' +
+          '<div class="grid2">' +
+            ptext('footer.copyrightName', 'Footer name') +
+            text('footer.note', 'Footer note') +
+          '</div>' +
+          '<div style="margin-top:28px"></div>' +
+          '<h2 class="pane-title" style="font-size:16px">Admin login</h2>' +
+          '<p class="pane-sub">Credentials for this page.</p>' +
+          '<div class="grid2">' +
+            ptext('admin.username', 'Username') +
+            ptext('admin.password', 'Password') +
+          '</div>';
+      },
+
+      fonts: function () {
+        var slots = [
+          ['latin',  'Latin / English', 'Used for English text and as the base for everything.'],
+          ['bangla', 'Bengali',         'Used wherever Bengali characters appear.'],
+          ['mono',   'Monospace',       'Job titles, kickers, tags and date pills.']
+        ];
+
+        var blocks = slots.map(function (s) {
+          var key = s[0], base = 'fonts.' + key;
+          var d = (cfg.fonts && cfg.fonts[key]) || {};
+          var files = d.files || [];
+          var local = files.filter(function (f) { return f && f.url; }).length > 0;
+
+          var rows = files.map(function (f, i) {
+            return '<div class="font-row">' +
+              '<input type="text" data-path="' + base + '.files.' + i + '.url" value="' + esc(f.url || '') + '" placeholder="assets/fonts/MyFont.woff2">' +
+              '<input type="text" data-path="' + base + '.files.' + i + '.weight" value="' + esc(f.weight || '') + '" placeholder="400">' +
+              '<select data-path="' + base + '.files.' + i + '.style">' +
+                ['normal', 'italic'].map(function (o) {
+                  return '<option value="' + o + '"' + (o === (f.style || 'normal') ? ' selected' : '') + '>' + o + '</option>';
+                }).join('') +
+              '</select>' +
+              '<button class="mini del" data-act="rm" data-arr="' + base + '.files" data-i="' + i + '">✕</button>' +
+            '</div>';
+          }).join('');
+
+          return '<div class="block open">' +
+            '<div class="block-head" data-toggle>' +
+              '<span class="chev">▶</span>' +
+              '<span class="name">' + esc(s[1]) + '</span>' +
+              '<span class="idx">' + (local ? 'self-hosted' : 'Google') + '</span>' +
+            '</div>' +
+            '<div class="block-body">' +
+              '<div class="hint" style="margin:-4px 0 14px">' + esc(s[2]) + '</div>' +
+              ptext(base + '.family', 'Font family name',
+                    'Exactly as the font declares it — this is what CSS asks for.') +
+              ptext(base + '.google', 'Google Fonts spec',
+                    'Ignored when font files are listed below. Format: <code>Inter:wght@400;700</code>') +
+              '<div class="field"><label>Self-hosted files</label>' +
+                (rows ? '<div class="font-row font-head"><span>File path</span><span>Weight</span><span>Style</span><span></span></div>' + rows : '') +
+                '<div class="hint" style="margin:8px 0 10px">Put the file in <code>assets/fonts/</code> and reference it here. ' +
+                'Listing even one file switches this slot off Google Fonts entirely.</div>' +
+                '<button class="btn btn-sm btn-add" data-act="add" data-arr="' + base + '.files" data-kind="fontfile">+ Add font file</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        return '<h2 class="pane-title">Fonts</h2>' +
+          '<p class="pane-sub">Where each typeface comes from.</p>' +
+
+          '<div class="note"><strong>Bengali needs a Unicode font.</strong> ' +
+          'Older Bangla fonts (Bijoy / ANSI style, including <em>Prothom Alo.ttf</em>) map Bengali shapes onto ' +
+          'Latin letter codes. They cannot display Unicode Bengali text at all, and applied to English text they ' +
+          'turn it into nonsense. Look for fonts described as <strong>Unicode Bangla</strong> — ' +
+          'SolaimanLipi, Kalpurush, Nikosh, Hind Siliguri and Noto Sans Bengali all qualify.</div>' +
+
+          '<div class="note info"><strong>Tip:</strong> convert <code>.ttf</code> to <code>.woff2</code> before self-hosting — ' +
+          'same glyphs, roughly a third of the file size. ' +
+          '<a href="https://cloudconvert.com/ttf-to-woff2" target="_blank" rel="noopener">A converter →</a></div>' +
+
+          blocks;
+      },
+
+      publish: function () {
+        var a = cfg.admin || {};
+        return '<h2 class="pane-title">Publish</h2>' +
+          '<p class="pane-sub">Three ways to get your changes out of this editor.</p>' +
+
+          '<div class="note info"><strong>Option A — Save straight to the file on your computer.</strong> ' +
+          'The first time you click <em>Save to file</em>, your browser asks which file to write to — ' +
+          'pick <code>assets/config.json</code> inside your repo folder and confirm the overwrite. ' +
+          'After that every save writes to it silently, no prompts. ' +
+          (fsSupported()
+            ? '<br><br><span id="fileTarget" style="font-family:JetBrains Mono,monospace;font-size:12.5px"></span>'
+            : '<br><br><strong style="color:var(--warn)">Your browser does not support this</strong> — ' +
+              'it needs Chrome or Edge. Saving will fall back to a normal download.') +
+          '</div>' +
+
+          '<div class="note info"><strong>Option B — Download &amp; commit.</strong> ' +
+          'Click <em>Download</em> in the top bar, drop the file into <code>assets/</code>, ' +
+          'then <code>git add . &amp;&amp; git commit &amp;&amp; git push</code>. Works in every browser.</div>' +
+
+          '<div class="note"><strong>Option C — Save straight to GitHub.</strong> ' +
+          'Paste a fine-grained personal access token with <em>Contents: Read and write</em> on this repo. ' +
+          'The token is kept in this tab only (<code>sessionStorage</code>) and disappears when you close it. ' +
+          '<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token →</a></div>' +
+
+          '<div class="grid2">' +
+            ptext('admin.repo', 'Repository', 'owner/repo', 'araf-15/araf-15.github.io') +
+            ptext('admin.branch', 'Branch', null, 'master') +
+          '</div>' +
+          ptext('admin.configPath', 'Config file path', null, 'assets/config.json') +
+
+          '<div class="field"><label>GitHub token</label>' +
+            '<input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off">' +
+            '<div class="hint">Stored in this browser tab only. Never committed to the repo.</div>' +
+          '</div>' +
+
+          '<div class="inline" style="margin-top:20px;flex-wrap:wrap">' +
+            '<button class="btn btn-primary" id="pubFile">Save to file</button>' +
+            '<button class="btn" id="pubRelink" style="display:none">Change file…</button>' +
+            '<button class="btn" id="pubSave">Save to GitHub</button>' +
+            '<button class="btn" id="pubDownload">Download</button>' +
+            '<button class="btn" id="pubPreview">Open site</button>' +
+          '</div>';
+      },
+
+      json: function () {
+        return '<h2 class="pane-title">Raw JSON</h2>' +
+          '<p class="pane-sub">The exact contents of <code>' + CONFIG_PATH + '</code>.</p>' +
+          '<div class="inline" style="margin-bottom:14px">' +
+            '<button class="btn btn-sm" id="copyJson">Copy</button>' +
+            '<button class="btn btn-sm" id="pasteJson">Paste &amp; replace</button>' +
+          '</div>' +
+          '<pre id="jsonOut">' + esc(JSON.stringify(cfg, null, 2)) + '</pre>';
+      }
+    };
+
+    function timelinePane(arrPath, title, sub, isJobs) {
+      var arr = get(arrPath) || [];
+      var blocks = arr.map(function (j, i) {
+        var b = arrPath + '.' + i;
+        return block(arrPath, i, dsp(j.title),
+          text(b + '.title', isJobs ? 'Job title' : 'Qualification') +
+          '<div class="grid2">' +
+            text(b + '.org', 'Organisation') +
+            ptext(b + '.orgUrl', 'Organisation URL') +
+          '</div>' +
+          '<div class="grid2">' +
+            text(b + '.period', 'Period', null, 'Nov 2022 — Present') +
+            text(b + '.address', 'Address') +
+          '</div>' +
+          paraList(b + '.points', 'Bullet points'),
+          arrPath, arr.length);
+      }).join('');
+
+      var headBits = isJobs
+        ? sectionHeader('experience') +
+          '<div class="grid2">' +
+            text('experience.jobsTitle', 'Experience column title') +
+            text('experience.educationTitle', 'Education column title') +
+          '</div>'
+        : '<div class="note info">Section heading and tagline live on the <strong>Experience</strong> tab — these two columns share one section.</div>';
+
+      return '<h2 class="pane-title">' + esc(title) + '</h2>' +
+        '<p class="pane-sub">' + esc(sub) + '</p>' +
+        headBits + blocks +
+        '<button class="btn btn-sm btn-add" data-act="add" data-arr="' + esc(arrPath) + '" data-kind="timeline">+ Add entry</button>';
+    }
+
+    function projectPane(key, title, sub) {
+      var arr = (cfg[key] && cfg[key].items) || [];
+      var blocks = arr.map(function (p, i) {
+        var b = key + '.items.' + i;
+        return block(key + '.items', i, dsp(p.title),
+          text(b + '.title', 'Project name') +
+          area(b + '.description', 'Description', null, 3) +
+          area(b + '.award', 'Award / highlight', 'Optional — shown in a highlighted box with a trophy icon.', 2) +
+          kvList(b + '.fields', 'Detail rows', 'Label (e.g. Stack)', 'Value') +
+          linkList(b + '.links', 'Links') +
+          strList(b + '.tags', 'Tags', 'e.g. Archived'),
+          key + '.items', arr.length);
+      }).join('');
+
+      return '<h2 class="pane-title">' + esc(title) + '</h2>' +
+        '<p class="pane-sub">' + esc(sub) + '</p>' +
+        sectionHeader(key) + blocks +
+        '<button class="btn btn-sm btn-add" data-act="add" data-arr="' + esc(key) + '.items" data-kind="project">+ Add project</button>';
+    }
+
+    /* ============================================================
+       Blank templates for "+ Add"
+       ============================================================ */
+    var BLANK = {
+      string:     function () { return ''; },
+      kv:         function () { return { label: '', value: '' }; },
+      link:       function () { return { text: '', url: '' }; },
+      nav:        function () { return { label: '', href: '#' }; },
+      stat:       function () { return { value: '', label: '', auto: '', href: '' }; },
+      social:     function () { return { icon: 'globe', label: '', url: '' }; },
+      contact:    function () { return { icon: 'globe', label: '', value: '', url: '' }; },
+      skillgroup: function () { return { icon: 'code', title: 'New group', items: [] }; },
+      timeline:   function () { return { title: 'New entry', org: '', orgUrl: '', period: '', address: '', points: [] }; },
+      research:   function () { return { badge: '', title: 'New entry', body: '', meta: '', linkText: '', linkUrl: '' }; },
+      project:    function () { return { title: 'New project', description: '', award: '', fields: [], tags: [], links: [] }; },
+      fontfile:   function () { return { url: '', weight: '400', style: 'normal' }; },
+      preset:     function () {
+        return {
+          name: 'Custom theme',
+          active: false,
+          dark:  { accent: '#2dd4bf', accent2: '#34d399', onAccent: '#05201c', bg: '#0a1216', bgSoft: '#101c22', text: '#e6f1ef', muted: '#93a8a6' },
+          light: { accent: '#0d9488', accent2: '#059669', onAccent: '#ffffff', bg: '#f6faf9', bgSoft: '#ffffff', text: '#0d1f1c', muted: '#55706c' }
+        };
+      }
+    };
+
+    /* ============================================================
+       Render + events
+       ============================================================ */
+    function renderSide() {
+      $('side').innerHTML = PANES.map(function (p) {
+        return '<button data-pane="' + p[0] + '"' + (p[0] === current ? ' class="active"' : '') + '>' + esc(p[1]) + '</button>';
+      }).join('');
+    }
+
+    function renderLangSwitch() {
+      var el = $('langSwitch');
+      var list = langMeta();
+      if (!el) return;
+      if (list.length < 2) { el.style.display = 'none'; return; }
+      el.style.display = '';
+      el.innerHTML = list.map(function (l) {
+        return '<button type="button" data-editlang="' + esc(l.code) + '"' +
+               (l.code === editLang ? ' class="on"' : '') + '>' + esc(l.label) + '</button>';
+      }).join('');
+    }
+
+    function renderMain() {
+      $('main').innerHTML =
+        (editLang !== 'en'
+          ? '<div class="lang-banner">Editing the <strong>' +
+            esc((langMeta().filter(function (l) { return l.code === editLang; })[0] || {}).label || editLang) +
+            '</strong> version. Empty fields fall back to English on the site — ' +
+            'the grey placeholder shows the English original.</div>'
+          : '') +
+        '<div class="pane on">' + RENDER[current]() + '</div>';
+      bindPane();
+    }
+
+    function render() { renderSide(); renderLangSwitch(); renderMain(); }
+
+    function setEditLang(code) {
+      if (code === editLang) return;
+      editLang = code;
+      render();
+    }
+
+    // Delegated listeners — attached ONCE to #main, which is never replaced.
+    (function bindOnce() {
+      var main = $('main');
+      main.addEventListener('input', onInput);
+      main.addEventListener('change', onInput);
+      main.addEventListener('click', onClick);
+    })();
+
+    function bindPane() {
+      // publish pane extras (these elements are recreated on every render)
+      var t = $('ghToken');
+      if (t) {
+        try { t.value = sessionStorage.getItem('ghToken') || ''; } catch (e) {}
+        t.addEventListener('input', function () {
+          try { sessionStorage.setItem('ghToken', t.value.trim()); } catch (e) {}
+        });
+      }
+      if ($('pubSave'))     $('pubSave').onclick = saveToGitHub;
+      if ($('pubDownload')) $('pubDownload').onclick = download;
+      if ($('pubFile'))     $('pubFile').onclick = function () { saveToFile(false); };
+      if ($('pubRelink'))   $('pubRelink').onclick = function () { saveToFile(true); };
+      if ($('pubPreview'))  $('pubPreview').onclick = function () { window.open('index2.html', '_blank'); };
+      updateFileLabel();
+
+      if ($('copyJson')) $('copyJson').onclick = function () {
+        navigator.clipboard.writeText(JSON.stringify(cfg, null, 2))
+          .then(function () { toast('JSON copied', 'ok'); })
+          .catch(function () { toast('Copy failed', 'err'); });
+      };
+      if ($('pasteJson')) $('pasteJson').onclick = function () {
+        var s = prompt('Paste a complete config.json here — this replaces everything.');
+        if (s == null) return;
+        try {
+          var next = JSON.parse(s);
+          if (typeof next !== 'object' || !next) throw new Error('Not an object');
+          cfg = next;
+          render();
+          toast('Config replaced', 'ok');
+        } catch (e) { toast('Invalid JSON: ' + e.message, 'err'); }
+      };
+    }
+
+    function onInput(e) {
+      var el = e.target;
+      var path = el.getAttribute('data-path');
+      if (!path) return;
+
+      var val;
+      if (el.getAttribute('data-type') === 'bool') val = el.checked;
+      else val = el.value;
+
+      set(path, val);
+      markDirty();
+
+      // keep colour picker + hex text in sync
+      var sync = el.getAttribute('data-sync');
+      if (sync) {
+        [].forEach.call($('main').querySelectorAll('[data-sync="' + sync + '"]'), function (o) {
+          if (o !== el) o.value = el.value;
+        });
+      }
+
+      // live-update the collapsed block title
+      var blk = el.closest ? el.closest('.block') : null;
+      if (blk && /\.(title|label)$/.test(path)) {
+        var nm = blk.querySelector('.name');
+        if (nm) nm.textContent = el.value || 'Untitled';
+      }
+
+      // live-update the theme preview ramp
+      var pm = path.match(/^theme\.presets\.(\d+)\.dark\.(accent2?)$/);
+      if (pm) {
+        var d = cfg.theme.presets[pm[1]].dark || {};
+        var card = el.closest ? el.closest('.preset') : null;
+        var ramp = card && card.querySelector('.ramp');
+        if (ramp) {
+          ramp.style.background = 'linear-gradient(120deg,' + (d.accent || '#888') + ',' + (d.accent2 || '#888') + ')';
+        }
+      }
+    }
+
+    function onClick(e) {
+      var head = e.target.closest ? e.target.closest('[data-toggle]') : null;
+      var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+      var adv = e.target.closest ? e.target.closest('[data-toggle-adv]') : null;
+
+      if (adv) {
+        e.preventDefault();
+        adv.closest('.preset').classList.toggle('open');
+        return;
+      }
+
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        var arrPath = btn.getAttribute('data-arr');
+        var act = btn.getAttribute('data-act');
+        var arr = get(arrPath);
+        if (!Array.isArray(arr)) { set(arrPath, []); arr = get(arrPath); }
+        var i = parseInt(btn.getAttribute('data-i'), 10);
+
+        if (act === 'preset') {
+          // exactly one theme may be active
+          arr.forEach(function (p, k) { p.active = (k === i); });
+          markDirty();
+          renderMain();
+          toast('Theme set to "' + (arr[i].name || 'untitled') + '"', 'ok');
+          return;
+        }
+
+        if (act === 'add') {
+          arr.push(BLANK[btn.getAttribute('data-kind')]());
+        } else if (act === 'rm') {
+          if (typeof arr[i] === 'object' && !confirm('Delete this item?')) return;
+          var wasActive = arr[i] && arr[i].active;
+          arr.splice(i, 1);
+          // never leave the theme list without an active entry
+          if (wasActive && arrPath === 'theme.presets' && arr.length) arr[0].active = true;
+        } else if (act === 'up' && i > 0) {
+          arr.splice(i - 1, 0, arr.splice(i, 1)[0]);
+        } else if (act === 'down' && i < arr.length - 1) {
+          arr.splice(i + 1, 0, arr.splice(i, 1)[0]);
+        }
+        markDirty();
+        renderMain();
+        return;
+      }
+
+      if (head) head.parentNode.classList.toggle('open');
+    }
+
+    /* ============================================================
+       Save / download
+       ============================================================ */
+    function json() { return JSON.stringify(cfg, null, 2) + '\n'; }
+
+    /* ------------------------------------------------------------
+       Stale-config guard.
+
+       This editor holds the whole config in memory and writes it
+       back wholesale. If the file changed on disk after we loaded
+       it (hand-edited, pulled from git, saved from another tab),
+       a blind save would silently wipe those changes. So before
+       every save we re-read the file and compare.
+       ------------------------------------------------------------ */
+    var loadedSnapshot = '';   // canonical JSON of what we loaded
+
+    function canon(o) {
+      // key order shouldn't count as a difference
+      return JSON.stringify(o, Object.keys(flatten(o)).sort());
+    }
+    function flatten(o, pre, out) {
+      out = out || {}; pre = pre || '';
+      if (o && typeof o === 'object') {
+        Object.keys(o).forEach(function (k) { out[k] = 1; flatten(o[k], pre + k + '.', out); });
+      }
+      return out;
+    }
+
+    // resolves true if it's safe to overwrite
+    function checkFresh() {
+      return fetch(CONFIG_PATH + '?v=' + Date.now())
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (onDisk) {
+          if (!onDisk) return true;                       // can't read it — let the save proceed
+          if (canon(onDisk) === loadedSnapshot) return true;   // unchanged, safe
+
+          return confirm(
+            'config.json has changed on disk since you opened this editor.\n\n' +
+            'Saving now will overwrite those changes.\n\n' +
+            'OK  = overwrite anyway\n' +
+            'Cancel = keep them (then hit Reload to pull them in)'
+          );
+        })
+        .catch(function () { return true; });             // offline / file:// — don't block
+    }
+
+    /* ------------------------------------------------------------
+       Local file save (File System Access API)
+
+       The browser cannot write to disk on its own. But if the user
+       explicitly picks a file, the browser hands us a writable
+       handle for it — and that handle stays valid for the rest of
+       the session, so every later save overwrites silently.
+
+       Chrome / Edge only. Everything else falls back to download().
+       ------------------------------------------------------------ */
+    var fileHandle = null;
+
+    function fsSupported() {
+      return typeof window.showSaveFilePicker === 'function';
+    }
+
+    var PICKER_OPTS = {
+      suggestedName: 'config.json',
+      types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+    };
+
+    function pickFile() {
+      return window.showSaveFilePicker(PICKER_OPTS).then(function (h) {
+        fileHandle = h;
+        updateFileLabel();
+        return h;
+      });
+    }
+
+    function writeHandle(h) {
+      return h.createWritable().then(function (w) {
+        return w.write(json()).then(function () { return w.close(); });
+      });
+    }
+
+    function saveToFile(forcePick) {
+      if (!fsSupported()) {
+        toast('This browser cannot write files directly — downloading instead', 'err');
+        download();
+        return;
+      }
+
+      var p = checkFresh().then(function (goAhead) {
+        if (!goAhead) throw { name: 'AbortError' };
+        return (fileHandle && !forcePick) ? fileHandle : pickFile();
+      });
+
+      p.then(function (h) {
+        // re-verify permission — it can lapse between saves
+        if (!h.queryPermission) return writeHandle(h);
+        return h.queryPermission({ mode: 'readwrite' }).then(function (state) {
+          if (state === 'granted') return writeHandle(h);
+          return h.requestPermission({ mode: 'readwrite' }).then(function (s) {
+            if (s !== 'granted') throw new Error('Write permission denied');
+            return writeHandle(h);
+          });
+        });
+      })
+      .then(function () {
+        loadedSnapshot = canon(cfg);   // our version is now what's on disk
+        markClean();
+        toast('Saved to ' + (fileHandle.name || 'file') + ' — refresh the site to see it', 'ok');
+      })
+      .catch(function (err) {
+        if (err && err.name === 'AbortError') return;   // user cancelled
+        toast('Save failed: ' + err.message, 'err');
+      });
+    }
+
+    function updateFileLabel() {
+      var el = $('fileTarget');
+      if (!el) return;
+      el.textContent = fileHandle ? ('Linked to: ' + fileHandle.name) : 'No file linked yet';
+      el.style.color = fileHandle ? 'var(--ok)' : 'var(--muted)';
+      var b = $('pubRelink');
+      if (b) b.style.display = fileHandle ? 'inline-flex' : 'none';
+    }
+
+    function download() {
+      var blob = new Blob([json()], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'config.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      markClean();
+      toast('Downloaded — drop it into assets/ and push', 'ok');
+    }
+
+    function saveToGitHub() {
+      var token = '';
+      try { token = sessionStorage.getItem('ghToken') || ''; } catch (e) {}
+
+      if (!token) {
+        current = 'publish';
+        render();
+        toast('Add a GitHub token on the Publish tab first', 'err');
+        return;
+      }
+
+      var a = cfg.admin || {};
+      var repo = (a.repo || '').trim();
+      var branch = (a.branch || 'master').trim();
+      var path = (a.configPath || CONFIG_PATH).trim();
+
+      if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+        toast('Set a valid repo (owner/repo) on the Publish tab', 'err');
+        return;
+      }
+
+      var api = 'https://api.github.com/repos/' + repo + '/contents/' + path;
+      var headers = {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+
+      setBusy(true);
+
+      // 1. read what's on GitHub  2. bail if it drifted  3. PUT new content
+      fetch(api + '?ref=' + encodeURIComponent(branch), { headers: headers })
+        .then(function (r) { return r.ok ? r.json() : { sha: undefined }; })
+        .then(function (meta) {
+          // does the remote copy still match what we loaded?
+          if (meta && meta.content) {
+            var remote = null;
+            try {
+              var bin = atob(meta.content.replace(/\s/g, ''));
+              var bytes = new Uint8Array(bin.length);
+              for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              remote = JSON.parse(new TextDecoder().decode(bytes));
+            } catch (e) { remote = null; }
+
+            if (remote && canon(remote) !== loadedSnapshot) {
+              var go = confirm(
+                'config.json on GitHub has changed since you opened this editor.\n\n' +
+                'Saving now will overwrite those changes.\n\n' +
+                'OK  = overwrite anyway\n' +
+                'Cancel = keep them (then hit Reload to pull them in)'
+              );
+              if (!go) throw { name: 'AbortError' };
+            }
+          }
+
+          var body = {
+            message: 'chore: update site config via admin',
+            content: b64(json()),
+            branch: branch
+          };
+          if (meta && meta.sha) body.sha = meta.sha;
+
+          return fetch(api, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+        })
+        .then(function (r) {
+          return r.json().then(function (d) {
+            if (!r.ok) throw new Error(d.message || ('HTTP ' + r.status));
+            return d;
+          });
+        })
+        .then(function () {
+          loadedSnapshot = canon(cfg);
+          markClean();
+          toast('Saved to GitHub — the live site updates in a minute or two', 'ok');
+        })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;   // user chose to keep remote changes
+          toast('Save failed: ' + err.message, 'err');
+        })
+        .finally(function () { setBusy(false); });
+    }
+
+    function setBusy(b) {
+      [].forEach.call(document.querySelectorAll('#saveBtn, #pubSave'), function (el) {
+        el.disabled = b;
+        el.textContent = b ? 'Saving…' : ('Save to GitHub' + (dirty && el.id === 'saveBtn' ? ' *' : ''));
+      });
+    }
+
+    // UTF-8 safe base64
+    function b64(str) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = '';
+      bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    /* ============================================================
+       Load + auth
+       ============================================================ */
+    function load(then) {
+      fetch(CONFIG_PATH + '?v=' + Date.now())
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (c) { cfg = c; loadedSnapshot = canon(c); then(); })
+        .catch(function (err) {
+          document.body.innerHTML =
+            '<div style="padding:60px 24px;max-width:600px;margin:0 auto;color:#8fa4a2;font-family:Inter,sans-serif">' +
+            '<h1 style="color:#e6f1ef">Could not load ' + CONFIG_PATH + '</h1>' +
+            '<p>' + esc(err.message) + '</p>' +
+            '<p>If you opened this file straight from disk, run a local server instead — ' +
+            'browsers block <code>fetch</code> on <code>file://</code>:</p>' +
+            '<pre style="background:#0f1a20;padding:14px;border-radius:10px;overflow:auto">python -m http.server 8000</pre>' +
+            '<p>Then visit <code>http://localhost:8000/admin.html</code>.</p></div>';
+        });
+    }
+
+    function boot() {
+      var authed = false;
+      try { authed = sessionStorage.getItem('adminAuthed') === '1'; } catch (e) {}
+
+      if (authed) { showApp(); return; }
+
+      $('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var a = cfg.admin || {};
+        if ($('u').value === a.username && $('p').value === a.password) {
+          try { sessionStorage.setItem('adminAuthed', '1'); } catch (e) {}
+          showApp();
+        } else {
+          var err = $('loginErr');
+          err.textContent = 'Wrong username or password.';
+          err.style.display = 'block';
+          $('p').value = '';
+        }
+      });
+    }
+
+    function showApp() {
+      $('login').style.display = 'none';
+      $('app').style.display = 'block';
+      render();
+    }
+
+    // top-bar buttons
+    $('downloadBtn').onclick = download;
+    $('fileBtn').onclick = function () { saveToFile(false); };
+    $('saveBtn').onclick = saveToGitHub;
+    $('reloadBtn').onclick = function () {
+      if (!confirm('Discard unsaved changes and reload config.json?')) return;
+      load(function () { markClean(); render(); toast('Reloaded', 'ok'); });
+    };
+    $('logoutBtn').onclick = function () {
+      try { sessionStorage.removeItem('adminAuthed'); sessionStorage.removeItem('ghToken'); } catch (e) {}
+      location.reload();
+    };
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var b = e.target.closest('[data-pane]');
+      if (b) { current = b.getAttribute('data-pane'); render(); return; }
+      var l = e.target.closest('[data-editlang]');
+      if (l) setEditLang(l.getAttribute('data-editlang'));
+    });
+
+    // Ctrl/Cmd+S saves to the linked file
+    window.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+        saveToFile(false);
+      }
+    });
+
+    // warn on unload only when there are unsaved edits
+    window.addEventListener('beforeunload', function (e) {
+      if (!dirty) return;
+      e.preventDefault();
+      e.returnValue = '';
+    });
+
+    load(boot);
+  })();
+  </script>
+
+</body>
+
+</html>
